@@ -29,8 +29,7 @@ export const Main = () => {
   const [fadeOpacity, setFadeOpacity] = useState(0);
 
   // 🔊 Инициализация менеджера звуков
-  const { playSound, cutAllSounds, clearAllSounds, getPlayingSounds } =
-    useSoundManager();
+  const { playSound, cutAllSounds, clearAllSounds } = useSoundManager();
 
   const currentSceneRef = useRef(currentScene);
   const previousSceneIdRef = useRef<string | null>(null);
@@ -69,14 +68,10 @@ export const Main = () => {
       `🔊 cutAllSounds: ${currentScene.cutAllSounds ? "✅ ДА" : "❌ НЕТ"}`,
     );
     console.log(`🎵 sound: ${currentScene.sound ? "✅ ЕСТЬ" : "❌ НЕТ"}`);
-    console.log(
-      `📋 Активные звуки ДО: ${getPlayingSounds().join(", ") || "нет"} `,
-    );
 
     // ✂️ Если сцена требует cutAllSounds — останавливаем ВСЕ звуки с затуханием
-    if (currentScene.cutAllSounds) {
-      console.log("✂️ ВЫЗОВ cutAllSounds(1000)...");
-      cutAllSounds(1000);
+    if (currentScene.clearAllSounds) {
+      clearAllSounds();
     }
 
     // 🎵 Если у сцены есть свой звук — воспроизводим
@@ -91,9 +86,6 @@ export const Main = () => {
 
     // 🔧 Проверяем результат через небольшую задержку
     setTimeout(() => {
-      console.log(
-        `📋 Активные звуки ПОСЛЕ: ${getPlayingSounds().join(", ") || "нет"}`,
-      );
       console.log("═══════════════════════════════════════");
     }, 1200);
 
@@ -104,7 +96,7 @@ export const Main = () => {
     currentScene?.sound,
     playSound,
     cutAllSounds,
-    getPlayingSounds,
+    clearAllSounds,
   ]);
 
   // 🧹 Очистка при размонтировании

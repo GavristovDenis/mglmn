@@ -116,6 +116,7 @@ export const scenes = [
     effects: ["firstScene"],
     nonRevertable: true,
     cutAllSounds: true,
+    clearAllSounds: true,
   },
 ];
 // export const scenes = [
