@@ -95,8 +95,8 @@ export const useSoundManager = () => {
     };
 
     // 🔧 Обработка ошибок во время воспроизведения
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    audio.onerror = (e) => {
+
+    audio.onerror = () => {
       console.error(`❌ Ошибка аудио ${src}:`, audio.error);
       if (sound.fadeInterval) clearInterval(sound.fadeInterval);
       soundsRef.current.delete(src);
