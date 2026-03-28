@@ -42,6 +42,7 @@ export const Main = () => {
   }, [currentScene]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setShowText(false);
     if (currentScene?.effects?.includes("firstScene")) {
       return;
