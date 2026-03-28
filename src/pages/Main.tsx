@@ -59,20 +59,29 @@ export const Main = () => {
     const currentId = currentScene.id;
     const prevId = previousSceneIdRef.current;
 
-    console.log(`🎬 Смена сцены: ${prevId} → ${currentId}`);
-    console.log(`🔊 cutAllSounds: ${currentScene.cutAllSounds}`);
-    console.log(`🎵 sound: ${currentScene.sound ? "есть" : "нет"}`);
-    console.log(`📋 Играющие звуки: ${getPlayingSounds().join(", ") || "нет"}`);
+    // 🔧 Подробные логи для отладки на мобильных
+    console.log("═══════════════════════════════════════");
+    console.log(`🎬 Смена сцены: ${prevId ?? "null"} → ${currentId}`);
+    console.log(
+      `📱 Мобильное: ${/Mobi|Android|iPhone|iPad|iPod/.test(navigator.userAgent)}`,
+    );
+    console.log(
+      `🔊 cutAllSounds: ${currentScene.cutAllSounds ? "✅ ДА" : "❌ НЕТ"}`,
+    );
+    console.log(`🎵 sound: ${currentScene.sound ? "✅ ЕСТЬ" : "❌ НЕТ"}`);
+    console.log(
+      `📋 Активные звуки ДО: ${getPlayingSounds().join(", ") || "нет"} `,
+    );
 
     // ✂️ Если сцена требует cutAllSounds — останавливаем ВСЕ звуки с затуханием
     if (currentScene.cutAllSounds) {
-      console.log("✂️ Вызов cutAllSounds()...");
-      cutAllSounds(1000); // Плавное затухание за 1 секунду
+      console.log("✂️ ВЫЗОВ cutAllSounds(1000)...");
+      cutAllSounds(1000);
     }
 
     // 🎵 Если у сцены есть свой звук — воспроизводим
     if (currentScene.sound) {
-      console.log(`🎵 Запуск звука сцены: ${currentScene.sound}`);
+      console.log(`🎵 Запуск звука: ${currentScene.sound}`);
       playSound(
         currentScene.sound,
         currentScene.soundRepeat ?? false,
@@ -80,7 +89,14 @@ export const Main = () => {
       );
     }
 
-    // Сохраняем ID текущей сцены для следующего сравнения
+    // 🔧 Проверяем результат через небольшую задержку
+    setTimeout(() => {
+      console.log(
+        `📋 Активные звуки ПОСЛЕ: ${getPlayingSounds().join(", ") || "нет"}`,
+      );
+      console.log("═══════════════════════════════════════");
+    }, 1200);
+
     previousSceneIdRef.current = currentId;
   }, [
     currentScene?.id,
