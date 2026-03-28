@@ -15,8 +15,8 @@ interface SceneBackgroundProps {
 export const SceneBackground: React.FC<SceneBackgroundProps> = ({
   images,
   placeholder,
-  transitionDuration = "2s",
-  intervalMs = 2000,
+  transitionDuration = "0.5s",
+  intervalMs = 500,
   effects = [],
   isFirstScene = false,
   onFadeComplete,
@@ -24,9 +24,7 @@ export const SceneBackground: React.FC<SceneBackgroundProps> = ({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  // ✅ useEffect для авто-смены изображений — на своём месте
   useEffect(() => {
-    // Не запускаем интервал, если изображений мало или это firstScene (ждем появления)
     if (!images || images.length <= 1) return;
 
     const interval = setInterval(() => {
@@ -43,7 +41,6 @@ export const SceneBackground: React.FC<SceneBackgroundProps> = ({
     return () => clearInterval(interval);
   }, [images?.length, intervalMs, transitionDuration]);
 
-  // Одиночное изображение — без анимации смены
   if (!images || images.length <= 1) {
     return (
       <EffectsOverlay
@@ -69,7 +66,6 @@ export const SceneBackground: React.FC<SceneBackgroundProps> = ({
     );
   }
 
-  // Авто-смена с кроссфейдом
   const currentImg = images[currentIndex];
   const nextImg = images[(currentIndex + 1) % images.length];
 
@@ -96,7 +92,6 @@ export const SceneBackground: React.FC<SceneBackgroundProps> = ({
           pointerEvents: "none",
         }}
       />
-
       <img
         src={nextImg}
         alt={`background-${(currentIndex + 1) % images.length}`}

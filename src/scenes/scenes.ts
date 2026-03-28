@@ -13,7 +13,7 @@ import img1_9 from "../assets/1_9.png";
 import img1_10 from "../assets/1_10.png";
 import img1_11 from "../assets/1_11.png";
 import img1_12 from "../assets/1_12.png";
-
+import img2_1 from "../assets/2_1.png";
 // 🔊 Импорт звуков (если нужны)
 import soundPolice from "../sounds/police.mp3";
 
@@ -97,6 +97,18 @@ export const scenes = [
     img: [img1_12],
     sounds: [soundPolice],
     nextScene: "2_1",
+    effects: ["lastScene"],
+  },
+  {
+    id: "2_1",
+    speaker: "Олег",
+    message:
+      "Доброе утро, очередной ужасный день. Не рад тебя видеть. Впрочем, как и ты меня. И какой же треш мне снится последнее время, лучше б вовсе не спал. Всю неделю просыпаюсь ещё более уставшим, чем засыпал. Хотя бы на работу сегодня идти не надо",
+    img: [img2_1],
+    sounds: [soundPolice],
+    nextScene: "2_2",
+    effects: ["firstScene"],
+    nonRevertable: true,
   },
 ];
 // export const scenes = [

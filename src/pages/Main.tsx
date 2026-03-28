@@ -7,75 +7,113 @@ import placeholder from "../assets/placeholder.png";
 import { scenes } from "../scenes/scenes";
 
 export const Main = () => {
-  // 🔄 Состояние предзагрузки
   const [isPreloaded, setIsPreloaded] = useState(false);
 
   const preloadImages = useMemo(() => {
     const images = new Set<string>();
     scenes.forEach((scene) => {
-      if (scene.img && Array.isArray(scene.img)) {
-        scene.img.forEach((img) => {
-          if (img) images.add(img);
-        });
-      }
-      // Добавляем звуки, если есть
-      if (scene.sounds && Array.isArray(scene.sounds)) {
-        scene.sounds.forEach((sound) => {
-          if (sound) images.add(sound);
-        });
-      }
+      if (scene.img?.length) scene.img.forEach((img) => img && images.add(img));
+      if (scene.sounds?.length)
+        scene.sounds.forEach((sound) => sound && images.add(sound));
     });
     return Array.from(images);
   }, []);
 
   const initialScene = scenes.find((s) => s.id === "1_1");
-
   const [currentScene, setCurrentScene] = useState(initialScene);
   const [sceneHistory, setSceneHistory] = useState<string[]>([]);
   const [showText, setShowText] = useState(false);
 
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [fadeOpacity, setFadeOpacity] = useState(0);
+
   const currentSceneRef = useRef(currentScene);
-  console.log(showText);
 
   useEffect(() => {
     currentSceneRef.current = currentScene;
   }, [currentScene]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (isTransitioning) return;
+
     setShowText(false);
-    if (currentScene?.effects?.includes("firstScene")) {
-      return;
-    }
+    if (currentScene?.effects?.includes("firstScene")) return;
     setShowText(true);
-  }, [currentScene?.id, currentScene?.effects]);
+  }, [currentScene?.id, currentScene?.effects, isTransitioning]);
 
   const handleFadeComplete = useCallback(() => {
-    setShowText(true);
-  }, []);
+    if (!isTransitioning) setShowText(true);
+  }, [isTransitioning]);
 
-  const handleChangeScene = useCallback((sceneId: string) => {
-    const currentId = currentSceneRef.current?.id;
-    if (currentId) {
-      setSceneHistory((prev) => [...prev, currentId]);
-    }
-    const targetScene = scenes.find((s) => s.id === sceneId);
-    if (targetScene) {
-      setCurrentScene(targetScene);
-    } else {
-      console.error(`Сцена "${sceneId}" не найдена!`);
-    }
-  }, []);
+  // 🎬 Исправлено: двухэтапная анимация для плавного Fade Out
+  const handleChangeScene = useCallback(
+    (sceneId: string) => {
+      if (isTransitioning) return;
+
+      const currentSceneData = currentSceneRef.current;
+
+      if (currentSceneData?.effects?.includes("lastScene")) {
+        setIsTransitioning(true);
+        setShowText(false);
+
+        // ✅ Этап 1: Сначала рендерим оверлей с opacity 0
+        setFadeOpacity(0);
+
+        // ✅ Этап 2: В следующем тике меняем на opacity 1 (запускаем анимацию)
+        requestAnimationFrame(() => {
+          setFadeOpacity(1);
+        });
+
+        // После завершения Fade Out — меняем сцену и запускаем Fade In
+        setTimeout(() => {
+          const targetScene = scenes.find((s) => s.id === sceneId);
+          if (targetScene) {
+            if (currentSceneData?.id) {
+              setSceneHistory((prev) => [...prev, currentSceneData.id]);
+            }
+            setCurrentScene(targetScene);
+
+            // Fade In
+            setFadeOpacity(0);
+
+            setTimeout(() => {
+              if (!targetScene.effects?.includes("firstScene")) {
+                setShowText(true);
+              }
+              setIsTransitioning(false);
+            }, 1500);
+          } else {
+            setIsTransitioning(false);
+            console.error(`Сцена "${sceneId}" не найдена!`);
+          }
+        }, 3500);
+      } else {
+        // Обычный переход
+        const currentId = currentSceneRef.current?.id;
+        if (currentId) {
+          setSceneHistory((prev) => [...prev, currentId]);
+        }
+        const targetScene = scenes.find((s) => s.id === sceneId);
+        if (targetScene) {
+          setCurrentScene(targetScene);
+        } else {
+          console.error(`Сцена "${sceneId}" не найдена!`);
+        }
+      }
+    },
+    [isTransitioning],
+  );
 
   const handleRevert = useCallback(() => {
-    if (sceneHistory.length === 0) return;
+    if (sceneHistory.length === 0 || isTransitioning) return;
     const previousSceneId = sceneHistory[sceneHistory.length - 1];
     const previousScene = scenes.find((s) => s.id === previousSceneId);
     if (previousScene) {
       setSceneHistory((prev) => prev.slice(0, -1));
       setCurrentScene(previousScene);
     }
-  }, [sceneHistory]);
+  }, [sceneHistory, isTransitioning]);
+
   if (!isPreloaded) {
     return (
       <Preloader
@@ -84,8 +122,10 @@ export const Main = () => {
       />
     );
   }
+
   if (!currentScene) return null;
-  const canRevert = sceneHistory.length > 0 && !currentScene.nonRevertable;
+  const canRevert =
+    sceneHistory.length > 0 && !currentScene.nonRevertable && !isTransitioning;
 
   return (
     <div
@@ -108,7 +148,25 @@ export const Main = () => {
         onFadeComplete={handleFadeComplete}
       />
 
-      {showText ? (
+      {/* ✅ Оверлей рендерится всегда при isTransitioning, анимация работает корректно */}
+      {isTransitioning && (
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            backgroundColor: "black",
+            opacity: fadeOpacity,
+            transition: "opacity 1.5s ease-in-out",
+            zIndex: 100,
+            pointerEvents: "none",
+          }}
+        />
+      )}
+
+      {showText && !isTransitioning ? (
         <TextBlock
           speaker={currentScene.speaker}
           message={currentScene.message}

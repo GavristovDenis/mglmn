@@ -14,24 +14,19 @@ export const EffectsOverlay: React.FC<EffectsOverlayProps> = ({
   onFadeComplete,
   children,
 }) => {
-  // Состояние для управления прозрачностью чёрного оверлея
   const [blackOverlayOpacity, setBlackOverlayOpacity] = useState(
     isFirstScene ? 1 : 0,
   );
 
-  // Запускаем анимацию исчезновения чёрного фона для firstScene
+  // firstScene: плавное появление из чёрного
   useEffect(() => {
     if (isFirstScene) {
-      // Небольшая задержка для применения начального стиля
       const timer = setTimeout(() => {
         setBlackOverlayOpacity(0);
       }, 50);
-
-      // Уведомляем родителя о завершении анимации (2 секунды)
       const completeTimer = setTimeout(() => {
         onFadeComplete?.();
       }, 2000);
-
       return () => {
         clearTimeout(timer);
         clearTimeout(completeTimer);
@@ -39,7 +34,7 @@ export const EffectsOverlay: React.FC<EffectsOverlayProps> = ({
     }
   }, [isFirstScene, onFadeComplete]);
 
-  // Собираем классы эффектов
+  // Классы эффектов
   const effectClasses = [
     effects.includes("psycho") ? "effect-vignette" : "",
     effects.includes("psycho") ? "effect-shake" : "",
@@ -50,7 +45,6 @@ export const EffectsOverlay: React.FC<EffectsOverlayProps> = ({
 
   return (
     <>
-      {/* Контейнер с эффектами */}
       <div
         className={effectClasses || undefined}
         style={{
@@ -65,7 +59,7 @@ export const EffectsOverlay: React.FC<EffectsOverlayProps> = ({
         {children}
       </div>
 
-      {/* Чёрный оверлей для firstScene с плавным исчезновением */}
+      {/* Чёрный оверлей только для firstScene */}
       {isFirstScene && (
         <div
           style={{
