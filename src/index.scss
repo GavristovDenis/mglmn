@@ -1,0 +1,251 @@
+@font-face {
+  font-family: "GNUTypewriter";
+  src: url("./fonts/gnutypewriter.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* index.css */
+
+/* 🌀 Тряска экрана (psycho) */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-2px) translateY(1px) rotate(-0.5deg);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(2px) translateY(-1px) rotate(0.5deg);
+  }
+}
+
+/* ⚡ Статический шум (static) */
+@keyframes static-noise {
+  0% {
+    background-position: 0 0;
+    opacity: 0.1;
+  }
+  10% {
+    background-position: -5% -5%;
+    opacity: 0.15;
+  }
+  20% {
+    background-position: 5% 5%;
+    opacity: 0.1;
+  }
+  30% {
+    background-position: -3% 3%;
+    opacity: 0.2;
+  }
+  40% {
+    background-position: 3% -3%;
+    opacity: 0.1;
+  }
+  50% {
+    background-position: -1% 1%;
+    opacity: 0.15;
+  }
+  60% {
+    background-position: 1% -1%;
+    opacity: 0.1;
+  }
+  70% {
+    background-position: -4% 4%;
+    opacity: 0.2;
+  }
+  80% {
+    background-position: 4% -4%;
+    opacity: 0.1;
+  }
+  90% {
+    background-position: -2% 2%;
+    opacity: 0.15;
+  }
+  100% {
+    background-position: 0 0;
+    opacity: 0.1;
+  }
+}
+
+/* 🌓 Виньетка (psycho) */
+@keyframes vignette-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* 🌑 Затемнение для firstScene */
+@keyframes fade-in-black {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Классы эффектов */
+.effect-shake {
+  animation: shake 0.1s infinite;
+  transform-origin: center;
+}
+
+.effect-static {
+  position: relative;
+}
+
+.effect-static::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  animation: static-noise 0.15s steps(1) infinite;
+  opacity: 0.15;
+  mix-blend-mode: overlay;
+}
+
+.effect-vignette::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+  animation: vignette-pulse 3s ease-in-out infinite;
+}
+:root {
+  font-family: "GNUTypewriter";
+  color: white;
+  background-color: black;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.message_container {
+  width: 80%;
+  cursor: pointer;
+  z-index: 1;
+}
+.message_back_button {
+  margin-bottom: 50px;
+  font-size: 18px;
+  position: absolute;
+  left: 5%;
+  bottom: 15px;
+  font-size: 50px;
+  cursor: pointer;
+
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  &:hover {
+    text-shadow: 0px 0px 3px white;
+  }
+}
+.message_box {
+  display: flex;
+  height: 80px;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 10px 20px;
+  margin-bottom: 50px;
+  border-radius: 15px;
+  border: 1px solid slategrey;
+  justify-content: flex-start;
+  font-size: 18px;
+  white-space: break-spaces;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+}
+.message_speaker {
+  background-color: rgba(0, 0, 0, 0.5);
+  width: 130px;
+  border-radius: 5px 5px 0px 0px;
+  display: flex;
+  justify-content: center;
+  margin-left: 15px;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+}
+
+.message_selector {
+  position: absolute;
+  display: flex;
+  width: 65%;
+  height: 200px;
+  bottom: 35%;
+  background: rgba(0, 0, 0, 0.5);
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  font-size: 30px;
+  border-radius: 50px;
+}
+
+.choice_container {
+  display: flex;
+  background: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.3) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  flex-direction: column;
+  position: absolute;
+  top: 30%;
+  width: 100%;
+  height: 210px;
+  align-content: center;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.choice_option {
+  font-size: 29px;
+  cursor: pointer;
+  transition: 0.3s;
+  &:hover {
+    transform: scale(1.1, 1.1);
+    text-shadow: 0px 0px 10px white;
+  }
+}
