@@ -59,6 +59,8 @@ export const scenes = [
     img: [img1_5],
     nextScene: "1_6",
     effects: ["psycho"],
+    soundRepeat: false,
+    soundVolume: 0.8,
     sound: psychoSound,
   },
   {
@@ -98,6 +100,8 @@ export const scenes = [
     message: "*Послышались звуки сирен полицейских машин*",
     img: [img1_12],
     sound: soundPolice,
+    soundRepeat: false,
+    soundVolume: 0.8,
     nextScene: "2_1",
     effects: ["lastScene"],
   },
