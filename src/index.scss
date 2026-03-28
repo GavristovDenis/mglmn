@@ -249,3 +249,21 @@ body {
     text-shadow: 0px 0px 10px white;
   }
 }
+
+@media (max-width: 1024px) {
+  .message_box {
+    display: flex;
+    height: 80px;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    margin-bottom: 50px;
+    border-radius: 15px;
+    border: 1px solid slategrey;
+    justify-content: flex-start;
+    font-size: 12px;
+    white-space: break-spaces;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+  }
+}

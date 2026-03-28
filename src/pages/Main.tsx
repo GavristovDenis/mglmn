@@ -3,6 +3,7 @@ import { useState, useCallback, useRef, useEffect, useMemo } from "react";
 import { TextBlock } from "../components/TextBlock";
 import { SceneBackground } from "../components/SceneBackground";
 import { Preloader } from "../components/Preloader";
+import { useSoundManager } from "../components/useSoundManager";
 import placeholder from "../assets/placeholder.png";
 import { scenes } from "../scenes/scenes";
 
@@ -13,6 +14,7 @@ export const Main = () => {
     const images = new Set<string>();
     scenes.forEach((scene) => {
       if (scene.img?.length) scene.img.forEach((img) => img && images.add(img));
+      if (scene.sound) images.add(scene.sound);
       if (scene.sounds?.length)
         scene.sounds.forEach((sound) => sound && images.add(sound));
     });
@@ -23,11 +25,15 @@ export const Main = () => {
   const [currentScene, setCurrentScene] = useState(initialScene);
   const [sceneHistory, setSceneHistory] = useState<string[]>([]);
   const [showText, setShowText] = useState(false);
-
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [fadeOpacity, setFadeOpacity] = useState(0);
 
+  // 🔊 Инициализация менеджера звуков
+  const { playSound, cutAllSounds, clearAllSounds, getPlayingSounds } =
+    useSoundManager();
+
   const currentSceneRef = useRef(currentScene);
+  const previousSceneIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     currentSceneRef.current = currentScene;
@@ -45,7 +51,53 @@ export const Main = () => {
     if (!isTransitioning) setShowText(true);
   }, [isTransitioning]);
 
-  // 🎬 Исправлено: двухэтапная анимация для плавного Fade Out
+  // 🎬 Управление звуками при смене сцены
+  useEffect(() => {
+    if (!currentScene) return;
+
+    const currentId = currentScene.id;
+    const prevId = previousSceneIdRef.current;
+
+    console.log(`🎬 Смена сцены: ${prevId} → ${currentId}`);
+    console.log(`🔊 cutAllSounds: ${currentScene.cutAllSounds}`);
+    console.log(`🎵 sound: ${currentScene.sound ? "есть" : "нет"}`);
+    console.log(`📋 Играющие звуки: ${getPlayingSounds().join(", ") || "нет"}`);
+
+    // ✂️ Если сцена требует cutAllSounds — останавливаем ВСЕ звуки с затуханием
+    if (currentScene.cutAllSounds) {
+      console.log("✂️ Вызов cutAllSounds()...");
+      cutAllSounds(1000); // Плавное затухание за 1 секунду
+    }
+
+    // 🎵 Если у сцены есть свой звук — воспроизводим
+    if (currentScene.sound) {
+      console.log(`🎵 Запуск звука сцены: ${currentScene.sound}`);
+      playSound(
+        currentScene.sound,
+        currentScene.soundRepeat ?? false,
+        currentScene.soundVolume ?? 1,
+      );
+    }
+
+    // Сохраняем ID текущей сцены для следующего сравнения
+    previousSceneIdRef.current = currentId;
+  }, [
+    currentScene?.id,
+    currentScene?.cutAllSounds,
+    currentScene?.sound,
+    playSound,
+    cutAllSounds,
+    getPlayingSounds,
+  ]);
+
+  // 🧹 Очистка при размонтировании
+  useEffect(() => {
+    return () => {
+      console.log("🧹 Размонтирование Main, очистка звуков");
+      clearAllSounds();
+    };
+  }, [clearAllSounds]);
+
   const handleChangeScene = useCallback(
     (sceneId: string) => {
       if (isTransitioning) return;
@@ -55,16 +107,12 @@ export const Main = () => {
       if (currentSceneData?.effects?.includes("lastScene")) {
         setIsTransitioning(true);
         setShowText(false);
-
-        // ✅ Этап 1: Сначала рендерим оверлей с opacity 0
         setFadeOpacity(0);
 
-        // ✅ Этап 2: В следующем тике меняем на opacity 1 (запускаем анимацию)
         requestAnimationFrame(() => {
           setFadeOpacity(1);
         });
 
-        // После завершения Fade Out — меняем сцену и запускаем Fade In
         setTimeout(() => {
           const targetScene = scenes.find((s) => s.id === sceneId);
           if (targetScene) {
@@ -72,8 +120,6 @@ export const Main = () => {
               setSceneHistory((prev) => [...prev, currentSceneData.id]);
             }
             setCurrentScene(targetScene);
-
-            // Fade In
             setFadeOpacity(0);
 
             setTimeout(() => {
@@ -86,9 +132,8 @@ export const Main = () => {
             setIsTransitioning(false);
             console.error(`Сцена "${sceneId}" не найдена!`);
           }
-        }, 3500);
+        }, 1500);
       } else {
-        // Обычный переход
         const currentId = currentSceneRef.current?.id;
         if (currentId) {
           setSceneHistory((prev) => [...prev, currentId]);
@@ -148,7 +193,6 @@ export const Main = () => {
         onFadeComplete={handleFadeComplete}
       />
 
-      {/* ✅ Оверлей рендерится всегда при isTransitioning, анимация работает корректно */}
       {isTransitioning && (
         <div
           style={{

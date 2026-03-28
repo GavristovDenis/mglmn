@@ -15,7 +15,8 @@ import img1_11 from "../assets/1_11.png";
 import img1_12 from "../assets/1_12.png";
 import img2_1 from "../assets/2_1.png";
 // 🔊 Импорт звуков (если нужны)
-import soundPolice from "../sounds/police.mp3";
+import soundPolice from "../assets/sounds/police.mp3";
+import psychoSound from "../assets/sounds/psycho.mp3";
 
 export const scenes = [
   {
@@ -58,6 +59,7 @@ export const scenes = [
     img: [img1_5],
     nextScene: "1_6",
     effects: ["psycho"],
+    sound: psychoSound,
   },
   {
     id: "1_6",
@@ -71,7 +73,7 @@ export const scenes = [
     id: "1_7",
     speaker: "***",
     message:
-      "*В памяти тремя короткими кадрами всплыли его собственная ярость, но словно он был в чужом теле*",
+      "*В памяти тремя короткими кадрами всплыла его собственная ярость, но словно он был в чужом теле*",
     img: [img1_7, img1_8, img1_9],
     nextScene: "1_10",
     effects: ["psycho", "static"],
@@ -95,7 +97,7 @@ export const scenes = [
     speaker: "***",
     message: "*Послышались звуки сирен полицейских машин*",
     img: [img1_12],
-    sounds: [soundPolice],
+    sound: soundPolice,
     nextScene: "2_1",
     effects: ["lastScene"],
   },
@@ -109,6 +111,7 @@ export const scenes = [
     nextScene: "2_2",
     effects: ["firstScene"],
     nonRevertable: true,
+    cutAllSounds: true,
   },
 ];
 // export const scenes = [
