@@ -1,39 +1,54 @@
-import { useState, useCallback, useRef, useEffect } from "react";
+// Main.tsx
+import { useState, useCallback, useRef, useEffect, useMemo } from "react";
 import { TextBlock } from "../components/TextBlock";
 import { SceneBackground } from "../components/SceneBackground";
+import { Preloader } from "../components/Preloader";
 import placeholder from "../assets/placeholder.png";
 import { scenes } from "../scenes/scenes";
 
 export const Main = () => {
+  // 🔄 Состояние предзагрузки
+  const [isPreloaded, setIsPreloaded] = useState(false);
+
+  const preloadImages = useMemo(() => {
+    const images = new Set<string>();
+    scenes.forEach((scene) => {
+      if (scene.img && Array.isArray(scene.img)) {
+        scene.img.forEach((img) => {
+          if (img) images.add(img);
+        });
+      }
+      // Добавляем звуки, если есть
+      if (scene.sounds && Array.isArray(scene.sounds)) {
+        scene.sounds.forEach((sound) => {
+          if (sound) images.add(sound);
+        });
+      }
+    });
+    return Array.from(images);
+  }, []);
+
   const initialScene = scenes.find((s) => s.id === "1_1");
 
   const [currentScene, setCurrentScene] = useState(initialScene);
   const [sceneHistory, setSceneHistory] = useState<string[]>([]);
-  const [showText, setShowText] = useState(false); // Управление видимостью текста
+  const [showText, setShowText] = useState(false);
 
   const currentSceneRef = useRef(currentScene);
   console.log(showText);
 
-  // ✅ useEffect для синхронизации ref — на своём месте
   useEffect(() => {
     currentSceneRef.current = currentScene;
   }, [currentScene]);
 
-  // ✅ useEffect для сброса/показа текста — на своём месте
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setShowText(false);
-
-    // Если есть эффект firstScene — текст покажем после анимации
     if (currentScene?.effects?.includes("firstScene")) {
-      return; // showText останется false, пока не сработает onFadeComplete
+      return;
     }
-
-    // Для обычных сцен — показываем текст сразу
     setShowText(true);
   }, [currentScene?.id, currentScene?.effects]);
 
-  // ✅ Обработчик завершения fade-in (вызывается из EffectsOverlay)
   const handleFadeComplete = useCallback(() => {
     setShowText(true);
   }, []);
@@ -60,7 +75,14 @@ export const Main = () => {
       setCurrentScene(previousScene);
     }
   }, [sceneHistory]);
-
+  if (!isPreloaded) {
+    return (
+      <Preloader
+        images={preloadImages}
+        onComplete={() => setIsPreloaded(true)}
+      />
+    );
+  }
   if (!currentScene) return null;
   const canRevert = sceneHistory.length > 0 && !currentScene.nonRevertable;
 
