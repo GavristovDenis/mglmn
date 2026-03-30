@@ -1,5 +1,5 @@
 // Main.tsx
-import { useState, useCallback, useRef, useEffect, useMemo } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import { TextBlock } from "../components/TextBlock";
 import { Choice, type ChoiceOption } from "../components/Choice";
 import { SceneBackground } from "../components/SceneBackground";
@@ -10,17 +10,6 @@ import { scenes } from "../scenes/scenes";
 
 export const Main = () => {
   const [isPreloaded, setIsPreloaded] = useState(false);
-
-  const preloadImages = useMemo(() => {
-    const images = new Set<string>();
-    scenes.forEach((scene) => {
-      if (scene.img?.length) scene.img.forEach((img) => img && images.add(img));
-      if (scene.sound) images.add(scene.sound);
-      if (scene.sounds?.length)
-        scene.sounds.forEach((sound) => sound && images.add(sound));
-    });
-    return Array.from(images);
-  }, []);
 
   const initialScene = scenes.find((s) => s.id === "1_1");
   const [currentScene, setCurrentScene] = useState(initialScene);
@@ -160,7 +149,7 @@ export const Main = () => {
   if (!isPreloaded) {
     return (
       <Preloader
-        images={preloadImages}
+        scenes={scenes} // ← передаём массив сцен, а не список путей
         onComplete={() => setIsPreloaded(true)}
       />
     );
@@ -181,7 +170,6 @@ export const Main = () => {
         height: "100vh",
         display: "flex",
         justifyContent: "center",
-        // ✅ Убираем alignItems: flex-end — теперь управляем внутри контейнера
         overflow: "hidden",
       }}
     >
@@ -246,10 +234,22 @@ export const Main = () => {
               handleChangeScene={
                 hasChoices
                   ? undefined
-                  : () =>
-                      currentScene.nextScene
-                        ? handleChangeScene(currentScene.nextScene)
-                        : null
+                  : () => {
+                      // 🔀 Простая проверка флага
+                      let targetId = currentScene.nextScene;
+
+                      if (currentScene.nextSceneFlag) {
+                        const flagValue =
+                          localStorage.getItem(
+                            currentScene.nextSceneFlag.flag,
+                          ) === "true";
+                        targetId = flagValue
+                          ? currentScene.nextSceneFlag.true
+                          : currentScene.nextSceneFlag.false;
+                      }
+
+                      if (targetId) handleChangeScene(targetId);
+                    }
               }
               handleRevert={canRevert ? handleRevert : undefined}
               canRevert={canRevert}

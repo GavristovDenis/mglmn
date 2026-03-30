@@ -1,63 +1,94 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // components/Preloader.tsx
 import { useEffect, useState } from "react";
 
 interface PreloaderProps {
-  images: string[];
+  scenes: any; // ← вместо images: string[]
   onComplete: () => void;
 }
 
-export const Preloader: React.FC<PreloaderProps> = ({ images, onComplete }) => {
+export const Preloader: React.FC<PreloaderProps> = ({ scenes, onComplete }) => {
   const [loadedCount, setLoadedCount] = useState(0);
   const [errorCount, setErrorCount] = useState(0);
-  const total = images.length;
+
+  // 🔍 Собираем все изображения из сцен (из поля img)
+  const images = scenes
+    .flatMap((scene: any) => scene.img || [])
+    .filter(
+      (img: any): img is string => typeof img === "string" && img.length > 0,
+    );
+
+  // 🔊 Добавляем звуки, если нужно
+  const sounds = scenes
+    .flatMap((scene: any) => {
+      const list: string[] = [];
+      if (scene.sound) list.push(scene.sound);
+      if (scene.sounds?.length) list.push(...scene.sounds);
+      return list;
+    })
+    .filter(
+      (sound: any): sound is string =>
+        typeof sound === "string" && sound.length > 0,
+    );
+
+  const total = images.length + sounds.length;
 
   useEffect(() => {
-    // Если нет изображений для загрузки — сразу завершаем
     if (total === 0) {
       onComplete();
       return;
     }
 
     let cancelled = false;
+    let completed = 0;
 
-    images.forEach((src) => {
+    const checkComplete = () => {
+      completed++;
+      if (!cancelled && completed >= total) {
+        onComplete();
+      }
+    };
+
+    // 🔹 Загрузка изображений
+    images.forEach((src: any) => {
       const img = new Image();
-
       img.onload = () => {
         if (!cancelled) {
-          setLoadedCount((prev) => {
-            const newCount = prev + 1;
-            // Завершаем, когда все изображения загружены или ошиблись
-            if (newCount + errorCount >= total) {
-              onComplete();
-            }
-            return newCount;
-          });
+          setLoadedCount((p) => p + 1);
+          checkComplete();
         }
       };
-
       img.onerror = () => {
         if (!cancelled) {
-          setErrorCount((prev) => {
-            const newErrors = prev + 1;
-            // Даже при ошибках завершаем загрузку, чтобы не зависнуть
-            if (loadedCount + newErrors >= total) {
-              onComplete();
-            }
-            return newErrors;
-          });
-          console.warn(`⚠️ Не удалось загрузить: ${src}`);
+          setErrorCount((p) => p + 1);
+          console.warn(`⚠️ Не удалось загрузить изображение: ${src}`);
+          checkComplete();
         }
       };
+      img.src = src; // ✅ src — это уже готовый путь от сборщика
+    });
 
-      // Запускаем загрузку
-      img.src = src;
+    // 🔹 Загрузка звуков
+    sounds.forEach((src: any) => {
+      const audio = new Audio(src);
+      audio.oncanplaythrough = () => {
+        if (!cancelled) checkComplete();
+      };
+      audio.onerror = () => {
+        if (!cancelled) {
+          setErrorCount((p) => p + 1);
+          console.warn(`⚠️ Не удалось загрузить звук: ${src}`);
+          checkComplete();
+        }
+      };
+      // 🔧 Начинаем загрузку (не воспроизведение!)
+      audio.load();
     });
 
     return () => {
       cancelled = true;
     };
-  }, [images, onComplete, total, loadedCount, errorCount]);
+  }, [total, onComplete]);
 
   const progress = total > 0 ? Math.round((loadedCount / total) * 100) : 100;
 
@@ -65,10 +96,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ images, onComplete }) => {
     <div
       style={{
         position: "fixed",
-        top: 0,
-        left: 0,
-        width: "100%",
-        height: "100%",
+        inset: 0,
         backgroundColor: "#000",
         display: "flex",
         flexDirection: "column",
@@ -85,7 +113,6 @@ export const Preloader: React.FC<PreloaderProps> = ({ images, onComplete }) => {
         ЗАГРУЗКА
       </div>
 
-      {/* Прогресс-бар */}
       <div
         style={{
           width: "240px",
