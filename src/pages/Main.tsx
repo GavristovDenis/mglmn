@@ -235,9 +235,9 @@ export const Main = () => {
                 hasChoices
                   ? undefined
                   : () => {
-                      // 🔀 Простая проверка флага
                       let targetId = currentScene.nextScene;
 
+                      // 🔀 1. Проверка по флагу (как было)
                       if (currentScene.nextSceneFlag) {
                         const flagValue =
                           localStorage.getItem(
@@ -246,6 +246,16 @@ export const Main = () => {
                         targetId = flagValue
                           ? currentScene.nextSceneFlag.true
                           : currentScene.nextSceneFlag.false;
+                      }
+
+                      // 🔢 2. Проверка по стрессу (новое)
+                      if (currentScene.nextSceneByStress) {
+                        const stress = parseInt(
+                          localStorage.getItem("stress") || "0",
+                        );
+                        const { threshold, above, below } =
+                          currentScene.nextSceneByStress;
+                        targetId = stress >= threshold ? above : below;
                       }
 
                       if (targetId) handleChangeScene(targetId);

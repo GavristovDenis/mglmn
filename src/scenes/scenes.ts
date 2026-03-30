@@ -77,6 +77,81 @@ import img3_15_10 from "../assets/3_15_10.png";
 import img3_15_11 from "../assets/3_15_11.png";
 import img3_12_1 from "../assets/3_12_1.png";
 import a1 from "../assets/а1.png";
+import a2_1 from "../assets/а2_1.png";
+import a2_2 from "../assets/а2_2.png";
+import a3 from "../assets/а3.png";
+import a4_1 from "../assets/а4_1.png";
+import a4_2 from "../assets/а4_2.png";
+import a4_3 from "../assets/а4_3.png";
+import a5_1 from "../assets/а5_1.png";
+// import a6 from "../assets/а6"
+import a7 from "../assets/а7.png";
+import a8_1 from "../assets/а8_1.png";
+import a8_2 from "../assets/а8_2.png";
+import a8_3 from "../assets/а8_3.png";
+import a9_1 from "../assets/а9_1.png";
+import a9_2 from "../assets/а9_2.png";
+import a9_3 from "../assets/а9_3.png";
+import a10 from "../assets/а10.png";
+import a11 from "../assets/а11.png";
+import a12 from "../assets/а12.png";
+import a13 from "../assets/а13.png";
+import a14 from "../assets/а14.png";
+import a15_1 from "../assets/а15.png";
+import a15_2 from "../assets/а15.png";
+import a15_3 from "../assets/а15.png";
+import a16 from "../assets/а16.png";
+import a17_1 from "../assets/а17_1.png";
+import a18_1 from "../assets/а18_1.png";
+import a19_1 from "../assets/а19_1.png";
+import a20 from "../assets/а20.png";
+import a21_1 from "../assets/а21.png";
+import a22_1 from "../assets/а22_1.png";
+import a23_1 from "../assets/а23_1.png";
+import a24_1 from "../assets/а24_1.png";
+import b1 from "../assets/б1.png";
+import b2_1 from "../assets/б2_1.png";
+import b2_2 from "../assets/б2_2.png";
+import b3 from "../assets/б3.png";
+import b4 from "../assets/б4.png";
+import b4_1 from "../assets/б4_1.png";
+import b6_1 from "../assets/а5_1.png";
+import b6 from "../assets/а5_1.png";
+import b7 from "../assets/б7.png";
+import b8 from "../assets/б8.png";
+import b17_2 from "../assets/а17_2.png";
+import b18_2 from "../assets/а18_2.png";
+import b19_2 from "../assets/а19_2.png";
+import b21_2 from "../assets/а21.png";
+import b22_2 from "../assets/а22_2.png";
+import b23_2 from "../assets/а23_2.png";
+import b24_2 from "../assets/а24_2.png";
+import v18 from "../assets/в18.png";
+import v19 from "../assets/в19.png";
+import v20 from "../assets/в20.png";
+import v21 from "../assets/в21.png";
+import v22 from "../assets/в22.png";
+import v23 from "../assets/в23.png";
+import v24 from "../assets/в24.png";
+import v25 from "../assets/в25.png";
+// import v26 from "../assets/в26.png";
+// import v27 from "../assets/в27.png";
+// import v28_1 from "../assets/в28_1.png";
+// import v28_2 from "../assets/в28_2.png";
+// import v29 from "../assets/в29.png";
+// import v30 from "../assets/в30.png";
+// import v31 from "../assets/в31.png";
+// import v32 from "../assets/в32.png";
+// import v33 from "../assets/в33.png";
+import v34_1 from "../assets/в34_1.png";
+import v34_2 from "../assets/в34_2.png";
+import v34_3 from "../assets/в34_3.png";
+import v34_4 from "../assets/в34_4.png";
+import v34_5 from "../assets/в34_5.png";
+import v34_6 from "../assets/в34_6.png";
+import v34_7 from "../assets/в34_7.png";
+import v34_8 from "../assets/в34_8.png";
+
 // import img_3_13_6 from "../assets/3_13_6.png";
 // 🔊 Импорт звуков (если нужны)
 import soundPolice from "../assets/sounds/police.mp3";
@@ -93,6 +168,9 @@ import soundGrab from "../assets/sounds/Grab.mp3";
 import soundHit from "../assets/sounds/hit.mp3";
 import soundHitAlt from "../assets/sounds/hitAlt.mp3";
 import soundFall from "../assets/sounds/fall.mp3";
+import soundStab from "../assets/sounds/stab.mp3";
+import soundHeavyHit from "../assets/sounds/heavyHit.mp3";
+import soundPaper from "../assets/sounds/paper.mp3";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const isVisited = (key: any) => localStorage.getItem(key) === "true";
 export const scenes = [
@@ -387,6 +465,7 @@ export const scenes = [
         onSelect: () => {
           const current = localStorage.getItem("stress");
           const stressValue = current ? parseInt(current) : 0;
+          localStorage.setItem("missedCall", "true");
           localStorage.setItem("stress", JSON.stringify(stressValue + 1));
         },
       },
@@ -535,7 +614,7 @@ export const scenes = [
     id: "3_1_1",
     speaker: "Олег",
     message:
-      "Ненавижу концепцию цветов. Никогда не понимал, что девушки в них нашли. Но, как бы ни было банально, букетик роз - ключ к сердцу большинства дам.",
+      "*Ненавижу концепцию цветов. Никогда не понимал, что девушки в них нашли. Но, как бы ни было банально, букетик роз - ключ к сердцу большинства дам.*",
     img: [img2_5_7],
     nextScene: "3_1_1(1)",
   },
@@ -543,7 +622,7 @@ export const scenes = [
     id: "3_1_1(1)",
     speaker: "Олег",
     message:
-      "И потом стоит этот букетик и смотрит, как вы неловко стыдитесь друг друга, а ваши отношения угасают синхронно увяданию мёртвых цветов. Но, пожалуй, это я забежал сильно вперёд.",
+      "*И потом стоит этот букетик и смотрит, как вы неловко стыдитесь друг друга, а ваши отношения угасают синхронно увяданию мёртвых цветов. Но, пожалуй, это я забежал сильно вперёд.*",
     img: [img2_5_7],
     nextScene: "3_1_2",
     effect: ["lastScene"],
@@ -552,7 +631,7 @@ export const scenes = [
     id: "3_1_2",
     speaker: "Олег",
     message:
-      "Магазин находится в старом и не слишком приятном ТЦ у входа. Запах цветов лишь слегка перебивает смрад мусорок со входа. А вид грязных ковров в проходе слишком контрастирует с разнообразием ярких цветов в вазах.",
+      "*Магазин находится в старом и не слишком приятном ТЦ у входа. Запах цветов лишь слегка перебивает смрад мусорок со входа. А вид грязных ковров в проходе слишком контрастирует с разнообразием ярких цветов в вазах.*",
     img: [img3_1_3],
     sound: soundShopEnter,
     nextScene: "3_1_2(1)",
@@ -560,7 +639,7 @@ export const scenes = [
   {
     id: "3_1_2(1)",
     speaker: "Олег",
-    message: "У кассы стояла молодая девушка и обрезала растения.",
+    message: "*У кассы стояла молодая девушка и обрезала растения.*",
     img: [img3_1_3],
     nextScene: "3_1_3",
   },
@@ -574,7 +653,7 @@ export const scenes = [
   {
     id: "3_1_3*",
     speaker: "Олег",
-    message: "Добрый день.  Можно пожалуйста…",
+    message: "Добрый день. Можно пожалуйста…",
     img: [img3_1_3],
 
     choices: [
@@ -834,6 +913,7 @@ export const scenes = [
       "Так говоришь, как будто у неё с тобой свидание. да обычная девушка. просто решил в кой то веки выбраться.",
     img: [img3_9],
     nextScene: "3_10",
+    nonRevertable: true,
   },
   {
     id: "3_9(2)",
@@ -841,6 +921,7 @@ export const scenes = [
     message: "В этот раз всё иначе. Она не как остальные.",
     img: [img3_9],
     nextScene: "3_9_1",
+    nonRevertable: true,
   },
   {
     id: "3_9(3)",
@@ -848,6 +929,7 @@ export const scenes = [
     message: "Какое тебе вообще дело?",
     img: [img3_9],
     nextScene: "3_9_2",
+    nonRevertable: true,
   },
   {
     id: "3_9_1",
@@ -902,6 +984,7 @@ export const scenes = [
     message: "Нет. Но если не попробую — точно буду жалеть.",
     img: [img3_10],
     nextScene: "3_11_1",
+    nonRevertable: true,
   },
   {
     id: "3_10(2)",
@@ -909,6 +992,7 @@ export const scenes = [
     message: "Что ты доебался? Я просто иду на свидание.",
     img: [img3_10],
     nextScene: "3_11_2",
+    nonRevertable: true,
   },
   {
     id: "3_10(3)",
@@ -916,6 +1000,7 @@ export const scenes = [
     message: "Думаешь не справлюсь? Чего и стоило ожидать от *лучшего* друга.",
     img: [img3_10],
     nextScene: "3_11_3",
+    nonRevertable: true,
   },
   {
     id: "3_11_1",
@@ -997,6 +1082,7 @@ export const scenes = [
     message: "Просто выпил для храбрости, расслабься",
     img: [img3_13_1],
     nextScene: "3_13_2",
+    nonRevertable: true,
   },
   {
     id: "3_14_1",
@@ -1004,6 +1090,7 @@ export const scenes = [
     message: "Да какая разница?!",
     img: [img3_14_1],
     nextScene: "3_14_2",
+    nonRevertable: true,
   },
   {
     id: "3_15_1",
@@ -1011,6 +1098,7 @@ export const scenes = [
     message: "Ты мне нотации читать будешь?",
     img: [img3_15_1],
     nextScene: "3_15_2",
+    nonRevertable: true,
   },
   {
     id: "3_13_2",
@@ -1227,9 +1315,872 @@ export const scenes = [
   {
     id: "ab0",
     speaker: "Олег",
-    message: "Привет! Давно стоишь?",
+    message: "***",
     effects: ["firstScene"],
     img: [a1],
-    nextScene: "ab0",
+    nextSceneByStress: {
+      threshold: 4,
+      above: "b1",
+      below: "a1",
+    },
+  },
+  {
+    id: "a1",
+    speaker: "Олег",
+    message: "Привет, давно ждёшь?",
+    img: [a1],
+    nextSceneFlag: {
+      flag: "missedCall",
+      true: "a2_2",
+      false: "a2_1",
+    },
+  },
+  {
+    id: "a2_2",
+    speaker: "Девушка",
+    message:
+      "Привет. Нет, только пришла. Рада, что ты тоже, а не как со звонком...",
+    img: [a2_2],
+    nextScene: "a3",
+  },
+  {
+    id: "a2_1",
+    speaker: "Девушка",
+    message: "Привет. Нет, только пришла, все отлично.",
+    img: [a2_1],
+    nextScene: "a3",
+  },
+  {
+    id: "a3",
+    speaker: "Девушка",
+    message: "Привет. Нет, только пришла, все отлично",
+    img: [a3],
+    choices: [
+      {
+        label: "День сегодня выдался изысканно нервным.",
+        nextScene: "a3(1)",
+      },
+      {
+        label: "Вживую ты даже лучше, чем в соцсетях",
+        nextScene: "a3(2)",
+      },
+      {
+        label: "Надо быстрее пройти за стол",
+        nextScene: "a3(3)",
+        onSelect: () => {
+          const current = localStorage.getItem("stress");
+          const stressValue = current ? parseInt(current) : 0;
+          localStorage.setItem("stress", JSON.stringify(stressValue + 1));
+        },
+      },
+    ],
+  },
+  {
+    id: "a3(1)",
+    speaker: "Олег",
+    message:
+      "*День сегодня выдался изысканно нервным. впрочем, не удивительно. Ладно, надеюсь цветы всё исправят.*",
+    img: [a3],
+    nextScene: "a4_1",
+  },
+  {
+    id: "a3(2)",
+    speaker: "Олег",
+    message: "*Вживую ты даже лучше, чем в соцсетях.*",
+    img: [a3],
+    nextScene: "a4_2",
+  },
+  {
+    id: "a3(3)",
+    speaker: "Олег",
+    message:
+      "*Надо быстрее пройти за стол, а то шум толпы за дверью меня выбешивает*",
+    img: [a3],
+    nextScene: "a4_3",
+  },
+  {
+    id: "a4_1",
+    speaker: "Олег",
+    message:
+      "Прости за помятый вид, я мало сплю последнее время, надеюсь, у тебя со сном всё в порядке, что я несу... Не обращай внимание. надеюсь, ты любишь розы?",
+    sound: soundPaper,
+    img: [a4_1],
+    nextScene: "a5_1",
+  },
+  {
+    id: "a4_2",
+    speaker: "Олег",
+    message: "Я рад тебя видеть.",
+    img: [a4_2],
+    nextScene: "a5_1",
+    sound: soundPaper,
+  },
+  {
+    id: "a4_3",
+    speaker: "Олег",
+    message: "Пошли тогда скорее",
+    img: [a4_3],
+    nextScene: "a5_1",
+    sound: soundPaper,
+  },
+  {
+    id: "a5_1",
+    speaker: "Девушка",
+    message: "Очень красивые цветы. Спасибо! Тогда идем?",
+    img: [a5_1],
+    nextScene: "a6",
+  },
+  {
+    id: "a6",
+    speaker: "Олег",
+    message: "Да, у нас столик на 10",
+    effects: ["lastScene"],
+    img: [a5_1],
+    nextScene: "a7",
+  },
+  {
+    id: "a7",
+    speaker: "Девушка",
+    message: "Как прошёл день?",
+    img: [a7],
+    nextScene: "a7(1)",
+  },
+  {
+    id: "a7(1)",
+    speaker: "Олег",
+    message: "Сумбурно… Но сейчас уже лучше.",
+    img: [a7],
+    nextScene: "a7(2)",
+  },
+  {
+    id: "a7(2)",
+    speaker: "Девушка",
+    message: "Почему?",
+    img: [a7],
+    nextScene: "a7*",
+  },
+  {
+    id: "a7*",
+    speaker: "Девушка",
+    message: "Почему?",
+    img: [a7],
+    choices: [
+      { label: "Я там, где хочу быть", nextScene: "a8_1" },
+      { label: "Иногда надо просто сменить декорации", nextScene: "a8_2" },
+      { label: "Главное, что этот сранный день закончился", nextScene: "a8_3" },
+    ],
+  },
+  {
+    id: "a8_1",
+    speaker: "Олег",
+    message: "Потому что я здесь с тобой",
+    img: [a8_1],
+    nextScene: "a9_1",
+    nonRevertable: true,
+  },
+  {
+    id: "a8_2",
+    speaker: "Олег",
+    message: "Наконец можно просто посидеть в тишине",
+    img: [a8_2],
+    nextScene: "a9_2",
+    nonRevertable: true,
+  },
+  {
+    id: "a8_3",
+    speaker: "Олег",
+    message:
+      "Просто заеб... достал этот очередной день в коллекции очередных дней",
+    img: [a8_3],
+    nextScene: "a9_3",
+    nonRevertable: true,
+  },
+  {
+    id: "a9_1",
+    speaker: "Девушка",
+    message: "Это мило",
+    img: [a9_1],
+    nextScene: "a10",
+  },
+  {
+    id: "a9_2",
+    speaker: "Девушка",
+    message: "Да, это приятно",
+    img: [a9_2],
+    nextScene: "a10",
+  },
+  {
+    id: "a9_3",
+    speaker: "Девушка",
+    message: "Ну ладно...зато тут можно немного расслабиться",
+    img: [a9_3],
+    nextScene: "a10",
+  },
+  {
+    id: "a10",
+    speaker: "Девушка",
+    message: "Ты часто сюда ходишь?",
+    img: [a10],
+    nextScene: "a11",
+  },
+  {
+    id: "a11",
+    speaker: "Олег",
+    message:
+      "Нет. хотелось, чтобы сегодняшний вечер мы провели в особенном месте.",
+    img: [a11],
+    nextScene: "a12",
+  },
+  {
+    id: "a12",
+    speaker: "Девушка",
+    message: "Похоже на другой мир.",
+    img: [a12],
+    nextScene: "a13",
+  },
+  {
+    id: "a13",
+    speaker: "Олег",
+    message:
+      "И правда, может, так и есть. Я не против хотя бы на один вечер оказаться в другом мире",
+    img: [a13],
+    nextScene: "a14",
+  },
+  {
+    id: "a14",
+    speaker: "Девувшка",
+    message: "И кто мы тогда в нём?",
+    img: [a14],
+    nextScene: "a14*",
+  },
+  {
+    id: "a14*",
+    speaker: "Девувшка",
+    message: "И кто мы тогда в нём?",
+    img: [a14],
+    choices: [
+      {
+        label: "Те, кем должны быть",
+        condition: () => !isVisited("bSideIntro"),
+        nextScene: "a15_1",
+      },
+      {
+        label: "Думаю, ответ зависит от продолжения вечера",
+        nextScene: "a15_2",
+      },
+      {
+        label: "Пожалуй, пока рано давать определение",
+        nextScene: "a15_3",
+      },
+    ],
+  },
+  {
+    id: "a15_1",
+    speaker: "Олег",
+    message:
+      "Те, кому повезло оказаться в правильном месте, чтобы найти друг друга.",
+    img: [a15_1],
+    nonRevertable: true,
+    nextScene: "a16",
+  },
+  {
+    id: "a15_2",
+    speaker: "Олег",
+    message: "Пока не знаю, но очень хочу узнать.",
+    img: [a15_2],
+    nextScene: "a16",
+    nonRevertable: true,
+  },
+  {
+    id: "a15_3",
+    speaker: "Олег",
+    message: "Без понятия. не хочу тратить вечер на глупые фантазии.",
+    img: [a15_3],
+    nextScene: "a16",
+    nonRevertable: true,
+  },
+  {
+    id: "a16",
+    speaker: "Девушка",
+    message: "***",
+    img: [a16],
+    nextScene: "a16(1)",
+  },
+  {
+    id: "a16(1)",
+    speaker: "Олег",
+    message: "Всё нормально?",
+    img: [a16],
+    nextScene: "a16(2)",
+  },
+  {
+    id: "a16(2)",
+    speaker: "Девушка",
+    message: "Да, просто мама.",
+    img: [a16],
+    nextScene: "a16*",
+  },
+  {
+    id: "a16*",
+    speaker: "Девушка",
+    message: "Да, просто мама.",
+    img: [a16],
+    choices: [
+      {
+        label: "Ладно, с таким соперником трудно спорить",
+        condition: () => !isVisited("bSideIntro"),
+        nextScene: "a17_1",
+      },
+      {
+        label: "Понятно, посмотрела на время от скуки",
+        nextScene: "b17_2",
+        onSelect: () => {
+          const current = localStorage.getItem("stress");
+          const stressValue = current ? parseInt(current) : 0;
+          localStorage.setItem("stress", JSON.stringify(stressValue + 1));
+        },
+      },
+    ],
+  },
+
+  {
+    id: "a17_1",
+    speaker: "Олег",
+    message: "Значит, я конкурирую с серьёзным противником.",
+    nonRevertable: true,
+    img: [a17_1],
+    nextScene: "a18_1",
+  },
+  {
+    id: "a18_1",
+    speaker: "Девувшка",
+    message: "Не переживай, пока ты выигрываешь.",
+    img: [a18_1],
+    nextScene: "a19_1",
+  },
+  {
+    id: "a19_1",
+    speaker: "Девувшка",
+    message: "***",
+    img: [a19_1],
+    nextScene: "a20",
+  },
+  {
+    id: "a20",
+    speaker: "Олег",
+    message: "Спасибо, что пришла.",
+    img: [a20],
+    nextScene: "a20(1)",
+  },
+  {
+    id: "a20(1)",
+    speaker: "Девушка",
+    message: "Спасибо, что позвал.",
+    img: [a20],
+    nextScene: "a20(2)",
+  },
+  {
+    id: "a20(2)",
+    speaker: "Олег",
+    message:
+      "*До сих пор не верю, что сделал это. то есть... В хорошем смысле. Какой же я дурак, ахах…*",
+    effects: ["lastScene"],
+    img: [a20],
+    nextSceneByStress: {
+      threshold: 2,
+      above: "b21_2",
+      below: "a21_1",
+    },
+  },
+  {
+    id: "a21_1",
+    speaker: "Олег",
+    message: "Можно… проводить?",
+    img: [a21_1],
+    nextScene: "a21_1(1)",
+    nonRevertable: true,
+  },
+  {
+    id: "a21_1(1)",
+    speaker: "Девушка",
+    message: "Можно.",
+    img: [a21_1],
+    nextScene: "a22_1",
+  },
+  {
+    id: "a22_1",
+    speaker: "***",
+    message:
+      "Теплее этого поцелуя, казалось, он ничто не испытывал. Такой простой и невинный, практически ничего не значащий. Только немое *спасибо*.",
+    img: [a22_1],
+    nextScene: "a22_1(1)",
+  },
+  {
+    id: "a22_1(1)",
+    speaker: "***",
+    message:
+      "Он хотел бы что-то сделать в ответ, но не стал. Не заслужил. Остается только быть хорошим парнем и ждать новой встречи. Верить, что его жизнь не такое уж дерьмо",
+    img: [a22_1],
+    nextScene: "a23_1",
+  },
+  {
+    id: "a23_1",
+    speaker: "Олег",
+    message: "Напиши, когда дойдёшь. Спасибо тебе за вечер.",
+    img: [a23_1],
+    nextScene: "a23_1(1)",
+  },
+  {
+    id: "a23_1(1)",
+    speaker: "Девушка",
+    message: "Обязательно. И тебе спасибо!",
+    img: [a23_1],
+    nextScene: "a24_1",
+  },
+  {
+    id: "a24_1",
+    speaker: "***",
+    message:
+      "*Но уходить не хотелось. Словно ребенок он был готов скакать от счастья и чувства, что этот день он запомнит надолго*",
+    img: [a24_1],
+    effects: ["lastScene"],
+    nextScene: "endingA",
+    nonRevertable: true,
+  },
+  {
+    id: "b1",
+    speaker: "Олег",
+    message: "Привет! Давно стоишь?",
+    img: [b1],
+    nextSceneFlag: {
+      flag: "missedCall",
+      true: "b2_2",
+      false: "b2_1",
+    },
+  },
+  {
+    id: "b2_2",
+    speaker: "Девушка",
+    message:
+      "Привет. Только пришла. Спасибо, что тоже, а не как со звонком. Ты как?",
+    img: [b2_2],
+    nextScene: "b3",
+  },
+  {
+    id: "b2_1",
+    speaker: "Девушка",
+    message: "Привет. Нет, только пришла. Как ты?",
+    img: [b2_1],
+    nextScene: "b3",
+  },
+  {
+    id: "b3",
+    speaker: "Девушка",
+    message: "Привет. Нет, только пришла. Как ты?",
+    img: [b3],
+    choices: [
+      {
+        label: "Приемлимо?",
+        nextScene: "b4(1)",
+        onSelect: () => localStorage.setItem("bSideIntro", "true"),
+      },
+      {
+        label: "Вживую ты даже лучше, чем в соцсетях",
+        nextScene: "b4(2)",
+        onSelect: () => localStorage.setItem("bSideIntro", "true"),
+      },
+      {
+        label: "Скорее бы внутрь, а то толпа раздражает",
+        nextScene: "b4(3)",
+        onSelect: () => {
+          localStorage.setItem("bSideIntro", "true");
+          const current = localStorage.getItem("stress");
+          const stressValue = current ? parseInt(current) : 0;
+          localStorage.setItem("stress", JSON.stringify(stressValue + 1));
+        },
+      },
+    ],
+  },
+  {
+    id: "b4(1)",
+    speaker: "Олег",
+    message: "Нормально.",
+    img: [b4],
+    nextScene: "b4_1",
+    nonRevertable: true,
+  },
+  {
+    id: "b4(2)",
+    speaker: "Олег",
+    message: "Бывало и хуже.",
+    img: [b4],
+    nextScene: "b4_1",
+    nonRevertable: true,
+  },
+  {
+    id: "b4(3)",
+    speaker: "Олег",
+    message: "Пошли уже внутрь.",
+    img: [b4],
+    nextScene: "b4_1",
+    nonRevertable: true,
+  },
+  {
+    id: "b4_1",
+    speaker: "Олег",
+    message: "Чуть не забыл, это тебе.",
+    sound: soundPaper,
+    img: [b4_1],
+    nextScene: "b6_1",
+  },
+  {
+    id: "b6_1",
+    speaker: "Девушка",
+    message: "Очень красивые цветы. Спасибо! Идем?",
+    img: [b6_1],
+    nextScene: "b6",
+  },
+  {
+    id: "b6",
+    speaker: "Олег",
+    message: "Да, у нас столик на 10",
+    effects: ["lastScene"],
+    img: [b6],
+    nextScene: "b7",
+  },
+  {
+    id: "b7",
+    speaker: "Девушка",
+    message: "Как прошёл день?",
+    img: [b7],
+    nextScene: "b7(1)",
+  },
+  {
+    id: "b7(1)",
+    speaker: "Олег",
+    message: "Сумбурно… Но сейчас уже лучше.",
+    img: [b7],
+    nextScene: "b7(2)",
+  },
+  {
+    id: "b7(2)",
+    speaker: "Девушка",
+    message: "Почему?",
+    img: [b7],
+    nextScene: "b7*",
+  },
+  {
+    id: "b7*",
+    speaker: "Девушка",
+    message: "Почему",
+    img: [b7],
+    choices: [
+      {
+        label: "Главное, что этот сранный день заканчивается",
+        nextScene: "a8_3",
+      },
+      {
+        label: "Это личное",
+        nextScene: "b8",
+        onSelect: () => {
+          const current = localStorage.getItem("stress");
+          const stressValue = current ? parseInt(current) : 0;
+          localStorage.setItem("stress", JSON.stringify(stressValue + 1));
+        },
+      },
+    ],
+  },
+  {
+    id: "b8",
+    speaker: "Олег",
+    message: "Ты прости, конечно, но это не твое дело.",
+    img: [b8],
+    nextScene: "a10",
+  },
+  {
+    id: "b17_2",
+    speaker: "Олег",
+    nonRevertable: true,
+    message: "Ну да, ну да...",
+    img: [b17_2],
+    nextSceneByStress: {
+      threshold: 6,
+      above: "v18",
+      below: "b18_2",
+    },
+  },
+  {
+    id: "b18_2",
+    speaker: "Девушка",
+    message: "***",
+    img: [b18_2],
+    nextScene: "b19_2",
+  },
+  {
+    id: "b19_2",
+    speaker: "Олег",
+    message: "***",
+    img: [b19_2],
+    nextScene: "a20",
+  },
+  {
+    id: "b21_2",
+    speaker: "Олег",
+    message: "Можно проводить?",
+    nonRevertable: true,
+    img: [b21_2],
+    nextScene: "b22_2",
+  },
+  {
+    id: "b22_2",
+    speaker: "Девушка",
+    message:
+      "Спасибо, не нужно. Знаешь… Возможно это не самое удачное решение, но-о… Все равно спасибо за вечер. надеюсь, для тебя это был хороший вечер, без обид?",
+    img: [b22_2],
+    nextScene: "b23_2",
+  },
+  {
+    id: "b23_2",
+    speaker: "Олег",
+    message:
+      "Да уж. И тебе спасибо. Извини… возможно, мы просто встретились в странный период моей жизни. без обид",
+    img: [b23_2],
+    nextScene: "b24_2",
+  },
+  {
+    id: "b24_2",
+    speaker: "Олег",
+    message: "***",
+    nonRevertable: true,
+    img: [b24_2],
+    effect: ["lastScene"],
+    nextScene: "endingB",
+  },
+  {
+    id: "v18",
+    speaker: "Девушка",
+    nonRevertable: true,
+    message: "Слушай, у тебя все хорошо?",
+    img: [v18],
+    nextScene: "v19",
+  },
+  {
+    id: "v19",
+    speaker: "Олег",
+    message: "В норме.",
+    img: [v19],
+    nextScene: "v19(1)",
+  },
+  {
+    id: "v19(1)",
+    speaker: "Девушка",
+    message: "Ты с самой встречи как грозовая туча просто, вот я и подумала.",
+    img: [v19],
+    nextScene: "v20",
+  },
+  {
+    id: "v20",
+    speaker: "Олег",
+    message: "Я же скзал, все в норме!",
+    img: [v20],
+    nextScene: "v21",
+  },
+  {
+    id: "v21",
+    speaker: "Девушка",
+    message: "Тогда что не так?! Ты же сам позвал и ведешь себя как… как козел",
+    img: [v21],
+    nextScene: "v21*",
+  },
+  {
+    id: "v21*",
+    speaker: "Девушка",
+    message: "Тогда что не так?! Ты же сам позвал и ведешь себя как… как козел",
+    img: [v21],
+    choices: [
+      { label: "У меня плохой день", nextScene: "v22" },
+      { label: "Просто это все неожиданно…", nextScene: "v22(1)" },
+    ],
+  },
+  {
+    id: "v22",
+    speaker: "Олег",
+    message:
+      "У меня просто тяжелый день. Можно подумать, ты весь вечер позитив источаешь.",
+    img: [v22],
+    nextScene: "v23",
+  },
+  {
+    id: "v22(1)",
+    speaker: "Олег",
+    message: "Просто у меня были другие планы, вот и все.",
+    img: [v22],
+    nextScene: "v23",
+  },
+  {
+    id: "v23",
+    speaker: "Девушка",
+    message: "Знаешь, а не пошел бы ты!",
+    img: [v23],
+    nextScene: "v24",
+  },
+  {
+    id: "v24",
+    speaker: "Олег",
+    message: "Куда ты собралась?",
+    img: [v24],
+    nextScene: "v25",
+  },
+  {
+    id: "v25",
+    speaker: "Девушка",
+    message:
+      "От тебя подальше! Следить надо, что из твоего рта доносится, понял?",
+    img: [v25],
+    nextScene: "v26",
+  },
+  {
+    id: "v26",
+    speaker: "Олег",
+    message: "***",
+    // img: [v26],
+    nextScene: "v27",
+  },
+  {
+    id: "v27",
+    speaker: "Девушка",
+    message: "А ну отпусти!",
+    // img: [v26],
+    nextScene: "v27*",
+  },
+  {
+    id: "v27*",
+    speaker: "Девушка",
+    message: "А ну отпусти!",
+    // img: [v27],
+    choices: [
+      {
+        label: "Я желаю нам только лучшего!",
+        nextScene: "v28_1",
+      },
+      {
+        label: "Я выше этого...",
+        nextScene: "v28_2",
+      },
+    ],
+  },
+  {
+    id: "v28_1",
+    speaker: "Олег",
+    message: "***",
+    nonRevertable: true,
+    // img: [v28_1],
+    effects: ["lastScene"],
+    nextScene: "endingV1",
+  },
+  {
+    id: "v28_2",
+    speaker: "Олег",
+    message: "*Я выше того, чтобы меня так кидали.*",
+    nonRevertable: true,
+    // img: [v28_2],,
+    nextScene: "v29",
+  },
+  {
+    id: "v29",
+    speaker: "Олег",
+    message: "***",
+    // img: [v29],,
+    nextScene: "v30",
+  },
+  {
+    id: "v30",
+    speaker: "Олег",
+    message: "***",
+    // img: [v30],,
+    nextScene: "v31",
+  },
+  {
+    id: "v31",
+    speaker: "Девушка",
+    message: "Что ты творишь, псих?",
+    // img: [v31],,
+    nextScene: "v32",
+  },
+  {
+    id: "v32",
+    speaker: "Олег",
+    message: "***",
+    // img: [v32],,
+    nextScene: "v33",
+  },
+  {
+    id: "v33",
+    speaker: "Девушка",
+    message: "Отойди, я закричу!",
+    // img: [v33],,
+    nextScene: "v34_1",
+  },
+  {
+    id: "v34_1",
+    speaker: "***",
+    message: "***",
+    sound: soundHeavyHit,
+    img: [v34_1],
+    nextScene: "v34_2",
+  },
+  {
+    id: "v34_2",
+    speaker: "***",
+    message: "***",
+    img: [v34_2],
+    nextScene: "v34_3",
+  },
+  {
+    id: "v34_3",
+    speaker: "***",
+    message: "***",
+    sound: soundHeavyHit,
+    img: [v34_3],
+    nextScene: "v34_4",
+  },
+  {
+    id: "v34_4",
+    speaker: "***",
+    message: "***",
+    img: [v34_4],
+
+    nextScene: "v34_5",
+  },
+  {
+    id: "v34_5",
+    speaker: "***",
+    message: "***",
+    sound: soundHeavyHit,
+    img: [v34_5],
+    nextScene: "v34_6",
+  },
+  {
+    id: "v34_6",
+    speaker: "***",
+    message: "***",
+    img: [v34_6],
+    nextScene: "v34_7",
+  },
+  {
+    id: "v34_7",
+    speaker: "***",
+    message: "***",
+    img: [v34_7],
+    nextScene: "v34_8",
+  },
+  {
+    id: "v34_8",
+    speaker: "***",
+    message: "***",
+    img: [v34_8],
+    sound: soundStab,
+    effects: ["lastScene"],
+    nextScene: "endingV2",
   },
 ];
