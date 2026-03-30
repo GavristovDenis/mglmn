@@ -1,6 +1,7 @@
 // Main.tsx
 import { useState, useCallback, useRef, useEffect, useMemo } from "react";
 import { TextBlock } from "../components/TextBlock";
+import { Choice, type ChoiceOption } from "../components/Choice";
 import { SceneBackground } from "../components/SceneBackground";
 import { Preloader } from "../components/Preloader";
 import { useSoundManager } from "../components/useSoundManager";
@@ -28,7 +29,6 @@ export const Main = () => {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [fadeOpacity, setFadeOpacity] = useState(0);
 
-  // 🔊 Инициализация менеджера звуков
   const { playSound, cutAllSounds, clearAllSounds } = useSoundManager();
 
   const currentSceneRef = useRef(currentScene);
@@ -40,7 +40,6 @@ export const Main = () => {
 
   useEffect(() => {
     if (isTransitioning) return;
-
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setShowText(false);
     if (currentScene?.effects?.includes("firstScene")) return;
@@ -51,43 +50,24 @@ export const Main = () => {
     if (!isTransitioning) setShowText(true);
   }, [isTransitioning]);
 
-  // 🎬 Управление звуками при смене сцены
+  // 🎬 Управление звуками
   useEffect(() => {
     if (!currentScene) return;
-
     const currentId = currentScene.id;
-    const prevId = previousSceneIdRef.current;
 
-    // 🔧 Подробные логи для отладки на мобильных
-    console.log("═══════════════════════════════════════");
-    console.log(`🎬 Смена сцены: ${prevId ?? "null"} → ${currentId}`);
-    console.log(
-      `📱 Мобильное: ${/Mobi|Android|iPhone|iPad|iPod/.test(navigator.userAgent)}`,
-    );
-    console.log(
-      `🔊 cutAllSounds: ${currentScene.cutAllSounds ? "✅ ДА" : "❌ НЕТ"}`,
-    );
-    console.log(`🎵 sound: ${currentScene.sound ? "✅ ЕСТЬ" : "❌ НЕТ"}`);
-
-    // ✂️ Если сцена требует cutAllSounds — останавливаем ВСЕ звуки с затуханием
-    if (currentScene.clearAllSounds) {
-      clearAllSounds();
+    // ✂️ cutAllSounds (исправлено: было clearAllSounds)
+    if (currentScene.cutAllSounds) {
+      cutAllSounds(1000);
     }
 
-    // 🎵 Если у сцены есть свой звук — воспроизводим
+    // 🎵 Звук сцены
     if (currentScene.sound) {
-      console.log(`🎵 Запуск звука: ${currentScene.sound}`);
       playSound(
         currentScene.sound,
         currentScene.soundRepeat ?? false,
         currentScene.soundVolume ?? 1,
       );
     }
-
-    // 🔧 Проверяем результат через небольшую задержку
-    setTimeout(() => {
-      console.log("═══════════════════════════════════════");
-    }, 1200);
 
     previousSceneIdRef.current = currentId;
   }, [
@@ -96,31 +76,31 @@ export const Main = () => {
     currentScene?.sound,
     playSound,
     cutAllSounds,
-    clearAllSounds,
   ]);
 
-  // 🧹 Очистка при размонтировании
   useEffect(() => {
-    return () => {
-      console.log("🧹 Размонтирование Main, очистка звуков");
-      clearAllSounds();
-    };
+    return () => clearAllSounds();
   }, [clearAllSounds]);
 
+  useEffect(() => {
+    localStorage.clear();
+    localStorage.setItem("stress", "0");
+  }, []);
+
+  // 🎬 Универсальная функция перехода (работает с nextScene и choices)
   const handleChangeScene = useCallback(
     (sceneId: string) => {
       if (isTransitioning) return;
 
       const currentSceneData = currentSceneRef.current;
 
+      // 🎬 lastScene: плавный уход в чёрный
       if (currentSceneData?.effects?.includes("lastScene")) {
         setIsTransitioning(true);
         setShowText(false);
         setFadeOpacity(0);
 
-        requestAnimationFrame(() => {
-          setFadeOpacity(1);
-        });
+        requestAnimationFrame(() => setFadeOpacity(1));
 
         setTimeout(() => {
           const targetScene = scenes.find((s) => s.id === sceneId);
@@ -143,6 +123,7 @@ export const Main = () => {
           }
         }, 1500);
       } else {
+        // Обычный переход
         const currentId = currentSceneRef.current?.id;
         if (currentId) {
           setSceneHistory((prev) => [...prev, currentId]);
@@ -168,6 +149,14 @@ export const Main = () => {
     }
   }, [sceneHistory, isTransitioning]);
 
+  // 🔘 Обработчик выбора варианта
+  const handleChoiceSelect = useCallback(
+    (nextScene: string) => {
+      handleChangeScene(nextScene);
+    },
+    [handleChangeScene],
+  );
+
   if (!isPreloaded) {
     return (
       <Preloader
@@ -178,8 +167,12 @@ export const Main = () => {
   }
 
   if (!currentScene) return null;
+
   const canRevert =
     sceneHistory.length > 0 && !currentScene.nonRevertable && !isTransitioning;
+
+  // 🎯 Определяем режим: есть choices или нет
+  const hasChoices = currentScene.choices && currentScene.choices.length > 0;
 
   return (
     <div
@@ -188,7 +181,7 @@ export const Main = () => {
         height: "100vh",
         display: "flex",
         justifyContent: "center",
-        alignItems: "flex-end",
+        // ✅ Убираем alignItems: flex-end — теперь управляем внутри контейнера
         overflow: "hidden",
       }}
     >
@@ -219,15 +212,52 @@ export const Main = () => {
         />
       )}
 
-      {showText && !isTransitioning ? (
-        <TextBlock
-          speaker={currentScene.speaker}
-          message={currentScene.message}
-          handleChangeScene={() => handleChangeScene(currentScene.nextScene)}
-          handleRevert={canRevert ? handleRevert : undefined}
-          nonRevertable={canRevert}
-        />
-      ) : null}
+      {/* 📦 Контент — логичная вёрстка на flex */}
+      {showText && !isTransitioning && (
+        <div
+          style={{
+            position: "relative",
+            zIndex: 1,
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+            // ✅ Центрируем по горизонтали, контент прижимаем к низу
+            alignItems: "center",
+            justifyContent: "flex-end",
+            padding: "0 16px 24px", // ✅ Отступы по бокам и снизу
+            boxSizing: "border-box",
+            gap: "16px", // ✅ Расстояние между выбором и текстом
+            paddingBottom: "max(24px, env(safe-area-inset-bottom))", // ✅ Учёт чёлки
+          }}
+        >
+          {/* 🔀 Выбор — показываем ПЕРВЫМ (визуально сверху) */}
+          {hasChoices && (
+            <Choice
+              options={currentScene.choices as ChoiceOption[]}
+              onSelect={handleChoiceSelect}
+            />
+          )}
+
+          {hasChoices ? null : (
+            <TextBlock
+              speaker={currentScene.speaker}
+              message={currentScene.message}
+              handleChangeScene={
+                hasChoices
+                  ? undefined
+                  : () =>
+                      currentScene.nextScene
+                        ? handleChangeScene(currentScene.nextScene)
+                        : null
+              }
+              handleRevert={canRevert ? handleRevert : undefined}
+              canRevert={canRevert}
+              interactive={!hasChoices}
+            />
+          )}
+        </div>
+      )}
     </div>
   );
 };
