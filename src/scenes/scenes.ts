@@ -1352,7 +1352,9 @@ export const scenes = [
     id: "ab0",
     speaker: "Олег",
     message: "...",
-
+    sound: citySound,
+    soundRepeat: true,
+    soundVollume: 0.3,
     effects: ["firstScene"],
     img: [a1],
     nextSceneByStress: {
