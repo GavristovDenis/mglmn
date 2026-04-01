@@ -2009,7 +2009,7 @@ export const scenes = [
     message: "...",
     nonRevertable: true,
     img: [b24_2],
-    effect: ["lastScene"],
+    effects: ["lastScene"],
     nextScene: "ending",
   },
   {
@@ -2252,7 +2252,7 @@ export const scenes = [
     speaker: "***",
     message: "...",
     img: [black],
-    effect: ["lastScene", "firstScene"],
+    effects: ["lastScene", "firstScene"],
     choices: [
       {
         label: "Сценарист - Сергей Авдеев",
@@ -2268,7 +2268,10 @@ export const scenes = [
       },
       {
         label: "Пройти заново",
-        url: "https://mglmn.ru/main",
+        nextScene: "1_1",
+        onSelect: () => {
+          localStorage.clear();
+        },
       },
     ],
   },
