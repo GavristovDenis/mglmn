@@ -17,7 +17,7 @@ export const useSoundManager = () => {
 
     const audio = new Audio(src);
     audio.volume = 0;
-    audio.loop = false;
+    audio.loop = repeat;
     audio.preload = "auto";
 
     const sound: PlayingSound = { audio, repeat, src };
@@ -70,25 +70,39 @@ export const useSoundManager = () => {
   }, []);
 
   // ✂️ Остановка всех звуков с затуханием
-  const cutAllSounds = useCallback((fadeDuration = 1000) => {
-    Array.from(soundsRef.current.values()).forEach((sound) => {
-      const { audio, src } = sound;
-      const startVolume = audio.volume;
-      const fadeStep = startVolume / Math.max(fadeDuration / 50, 1);
+  // ✂️ Остановка ВСЕХ звуков — МГНОВЕННО, без затухания
+  const cutAllSounds = useCallback(() => {
+    console.log(`✂️ cutAllSounds: ${soundsRef.current.size} звуков`);
 
-      const interval = window.setInterval(() => {
-        const newVolume = audio.volume - fadeStep;
-        if (newVolume <= 0) {
-          clearInterval(interval);
-          audio.pause();
-          audio.src = "";
-          audio.currentTime = 0;
-          soundsRef.current.delete(src);
-        } else {
-          audio.volume = Math.max(0, newVolume);
-        }
-      }, 50);
+    // 🔧 Копируем в массив, чтобы безопасно изменять Map во время итерации
+    const soundsToStop = Array.from(soundsRef.current.values());
+
+    soundsToStop.forEach((sound) => {
+      try {
+        const { audio, src } = sound;
+
+        // 1️⃣ Мгновенная остановка
+        audio.pause();
+
+        // 2️⃣ 🔧 Критично для мобильных: сбрасываем источник
+        audio.src = "";
+
+        // 3️⃣ 🔧 Перезагружаем аудио-объект (освобождает ресурс на iOS)
+        audio.load();
+
+        // 4️⃣ Сбрасываем остальные свойства
+        audio.currentTime = 0;
+        audio.volume = 0;
+
+        console.log(`✅ Обрезан: ${src}`);
+      } catch (err) {
+        console.warn(`⚠️ Ошибка при остановке ${sound.src}:`, err);
+      }
     });
+
+    // 5️⃣ Очищаем карту звуков
+    soundsRef.current.clear();
+    console.log("✅ Все звуки остановлены");
   }, []);
 
   // 🧹 МГНОВЕННАЯ очистка всех звуков — ПРОСТО и НАДЁЖНО

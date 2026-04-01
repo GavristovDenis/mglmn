@@ -3,8 +3,8 @@
 // 🖼️ Импорт изображений
 import img1_1 from "../assets/1_1.png";
 import img1_2 from "../assets/1_2.png";
-// import img1_3 from "../assets/1_3.png";
-// import img1_4 from "../assets/1_4.png";
+import img1_3 from "../assets/1_3.png";
+import img1_4 from "../assets/1_4.png";
 import img1_5 from "../assets/1_5.png";
 import img1_6 from "../assets/1_6.png";
 import img1_7 from "../assets/1_7.png";
@@ -16,7 +16,6 @@ import img1_12 from "../assets/1_12.png";
 import img2_1 from "../assets/2_1.png";
 import img2_2 from "../assets/2_2.png";
 import img2_3_1 from "../assets/2_3_1.png";
-// import img2_3_2 from "../assets/2_3_2.png";
 import img2_3_3 from "../assets/2_3_3.png";
 import img2_3_4 from "../assets/2_3_4.png";
 import img2_3_5 from "../assets/2_3_5.png";
@@ -76,6 +75,7 @@ import img3_15_9_2 from "../assets/3_15_9_2.png";
 import img3_15_10 from "../assets/3_15_10.png";
 import img3_15_11 from "../assets/3_15_11.png";
 import img3_12_1 from "../assets/3_12_1.png";
+import img3_13_6 from "../assets/3_13_6.png";
 import a1 from "../assets/а1.png";
 import a2_1 from "../assets/а2_1.png";
 import a2_2 from "../assets/а2_2.png";
@@ -84,7 +84,6 @@ import a4_1 from "../assets/а4_1.png";
 import a4_2 from "../assets/а4_2.png";
 import a4_3 from "../assets/а4_3.png";
 import a5_1 from "../assets/а5_1.png";
-// import a6 from "../assets/а6"
 import a7 from "../assets/а7.png";
 import a8_1 from "../assets/а8_1.png";
 import a8_2 from "../assets/а8_2.png";
@@ -134,15 +133,15 @@ import v22 from "../assets/в22.png";
 import v23 from "../assets/в23.png";
 import v24 from "../assets/в24.png";
 import v25 from "../assets/в25.png";
-// import v26 from "../assets/в26.png";
-// import v27 from "../assets/в27.png";
-// import v28_1 from "../assets/в28_1.png";
-// import v28_2 from "../assets/в28_2.png";
-// import v29 from "../assets/в29.png";
-// import v30 from "../assets/в30.png";
-// import v31 from "../assets/в31.png";
-// import v32 from "../assets/в32.png";
-// import v33 from "../assets/в33.png";
+import v26 from "../assets/в26.png";
+import v27 from "../assets/в27.png";
+import v28_1 from "../assets/в28_1.png";
+import v28_2 from "../assets/в28_2.png";
+import v29 from "../assets/в29.png";
+import v30 from "../assets/в30.png";
+import v31 from "../assets/в31.png";
+import v32 from "../assets/в32.png";
+import v33 from "../assets/в33.png";
 import v34_1 from "../assets/в34_1.png";
 import v34_2 from "../assets/в34_2.png";
 import v34_3 from "../assets/в34_3.png";
@@ -151,18 +150,18 @@ import v34_5 from "../assets/в34_5.png";
 import v34_6 from "../assets/в34_6.png";
 import v34_7 from "../assets/в34_7.png";
 import v34_8 from "../assets/в34_8.png";
-
+import black from "../assets/black.jpg";
 // import img_3_13_6 from "../assets/3_13_6.png";
 // 🔊 Импорт звуков (если нужны)
 import soundPolice from "../assets/sounds/police.mp3";
-import psychoSound from "../assets/sounds/psycho.mp3";
+import scaryStart from "../assets/sounds/scarystart.mp3";
 import balconySound from "../assets/sounds/balcony.mp3";
 import soundCigarette from "../assets/sounds/cigarette.mp3";
 import soundPhone from "../assets/sounds/phone.mp3";
 import smsSound from "../assets/sounds/sms.mp3";
 import soundSendMessage from "../assets/sounds/sendMessage.mp3";
 import soundCut from "../assets/sounds/cut.mp3";
-import soundGlassBreak from "../assets/sounds/glassBreak.mp3";
+import soundGlassBreak from "../assets/sounds/mirror.mp3";
 import soundShopEnter from "../assets/sounds/shopEnter.mp3";
 import soundGrab from "../assets/sounds/Grab.mp3";
 import soundHit from "../assets/sounds/hit.mp3";
@@ -171,18 +170,37 @@ import soundFall from "../assets/sounds/fall.mp3";
 import soundStab from "../assets/sounds/stab.mp3";
 import soundHeavyHit from "../assets/sounds/heavyHit.mp3";
 import soundPaper from "../assets/sounds/paper.mp3";
+import startSound from "../assets/sounds/start.mp3";
+import citySound from "../assets/sounds/townhome.mp3";
+import andrewSound from "../assets/sounds/andrew.mp3";
+import restSound from "../assets/sounds/rest.mp3";
+import goodEndSound from "../assets/sounds/good end.mp3";
+import slapSound from "../assets/sounds/slap.mp3";
+import badEnd from "../assets/sounds/bad end.mp3";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const isVisited = (key: any) => localStorage.getItem(key) === "true";
 export const scenes = [
   {
+    effects: ["firstScene"],
     id: "1_1",
+    speaker: "Олег",
+    message: "...",
+    img: [img1_1],
+    nextScene: "1_1(1)",
+    nonRevertable: true,
+    cutAllSounds: true,
+  },
+  {
+    id: "1_1(1)",
     speaker: "***",
+    nonRevertable: true,
     message:
       "*Он проснулся. В носу стоял запах крови и гари. Похоже, это был ресторан*",
     img: [img1_1],
     nextScene: "1_2",
-    effects: ["firstScene"],
-    nonRevertable: true,
+    soundVolume: 0.3,
+    sound: startSound,
+    soundRepeat: true,
   },
   {
     id: "1_2",
@@ -196,14 +214,15 @@ export const scenes = [
     speaker: "***",
     message:
       "*Он протер глаза и ужаснулся, испачкав лицо кровью. В нос ударил запах железа. Что-то острое уперлось в ладонь*",
-    // img: [img1_3],
+    img: [img1_3],
     nextScene: "1_4",
   },
   {
     id: "1_4",
     speaker: "***",
     message: "*Это был не его зуб*",
-    // img: [img1_4],
+    cutAllSounds: true,
+    img: [img1_4],
     nextScene: "1_5",
   },
   {
@@ -214,9 +233,9 @@ export const scenes = [
     img: [img1_5],
     nextScene: "1_6",
     effects: ["psycho"],
-    soundRepeat: false,
-    soundVolume: 0.8,
-    sound: psychoSound,
+    soundRepeat: true,
+    soundVolume: 0.3,
+    sound: scaryStart,
   },
   {
     id: "1_6",
@@ -256,7 +275,7 @@ export const scenes = [
     img: [img1_12],
     sound: soundPolice,
     soundRepeat: false,
-    soundVolume: 0.8,
+    soundVolume: 0.3,
     nextScene: "2_0",
     effects: ["lastScene"],
   },
@@ -274,6 +293,9 @@ export const scenes = [
   {
     id: "2_1",
     speaker: "Олег",
+    sound: citySound,
+    soundRepeat: true,
+    soundVolume: 0.3,
     message:
       "Доброе утро, очередной ужасный день. Не рад тебя видеть. Впрочем, как и ты меня. И какой же треш мне снится последнее время, лучше б вовсе не спал. Всю неделю просыпаюсь ещё более уставшим, чем засыпал. Хотя бы на работу сегодня идти не надо",
     img: [img2_1],
@@ -530,7 +552,7 @@ export const scenes = [
   {
     id: "2_5_1",
     speaker: "Олег",
-    message: "***",
+    message: "...",
     img: [img2_5_1],
     nonRevertable: true,
     nextScene: "2_5_2",
@@ -538,7 +560,7 @@ export const scenes = [
   {
     id: "2_5_2",
     speaker: "Олег",
-    message: "***",
+    message: "...",
     sound: soundCut,
     img: [img2_5_2],
     nextScene: "2_5_2*",
@@ -546,7 +568,7 @@ export const scenes = [
   {
     id: "2_5_2*",
     speaker: "Олег",
-    message: "***",
+    message: "...",
     img: [img2_5_2],
     choices: [
       {
@@ -583,7 +605,7 @@ export const scenes = [
   {
     id: "2_5_6",
     speaker: "Олег",
-    message: "***",
+    message: "...",
     img: [img2_5_5],
     nextScene: "2_5_7",
     effects: ["lastScene"],
@@ -591,9 +613,12 @@ export const scenes = [
   {
     id: "2_5_7",
     speaker: "Олег",
-    message: "***",
+    message: "...",
     effects: ["firstScene"],
+    soundVolume: 0.3,
     nonRevertable: true,
+    sound: citySound,
+    soundRepeat: true,
     img: [img2_5_7],
     choices: [
       {
@@ -696,15 +721,18 @@ export const scenes = [
   {
     id: "3_0_2",
     speaker: "Олег",
-    message: "***",
+    message: "...",
     img: [img3_0_2],
+    soundRepeat: true,
+    cutAllSounds: true,
+    soundVolume: 0.3,
     nextScene: "3_0_2*",
     nonRevertable: true,
   },
   {
     id: "3_0_2*",
     speaker: "Олег",
-    message: "***",
+    message: "...",
     img: [img3_0_2],
     choices: [
       {
@@ -739,7 +767,7 @@ export const scenes = [
   {
     id: "3_2_1",
     speaker: "Олег",
-    message: "***",
+    message: "...",
     img: [img3_2_1],
     nextSceneFlag: {
       flag: "checkFriendAdress",
@@ -800,6 +828,7 @@ export const scenes = [
     message:
       "Железная теория. Хотя, кто знает, может сегодня мне удастся её опровергнуть.",
     img: [img3_2_1_2],
+
     effects: ["lastScene"],
     nextScene: "3_3",
   },
@@ -810,6 +839,7 @@ export const scenes = [
       "Помнится, тут недалеко был дешёвый бар. А мне как раз нужно срочно пообщаться с парой шотов на предмет раскрепощенного поведения с девушками.",
     img: [img3_2_1_3],
     effects: ["lastScene"],
+
     nonRevertable: true,
     nextScene: "3_3",
   },
@@ -819,14 +849,19 @@ export const scenes = [
     message: "Хорошо, что я додумался посмотреть его адрес",
     img: [img3_2_1],
     effects: ["lastScene"],
+
     nonRevertable: true,
     nextScene: "3_3",
   },
   {
     id: "3_3",
     speaker: "Олег",
-    message: "***",
+    message: "...",
+    cutAllSounds: true,
     img: [img3_3],
+    sound: andrewSound,
+    soundRepeat: true,
+    soundVolume: 0.3,
     nextScene: "3_4",
   },
   {
@@ -872,7 +907,7 @@ export const scenes = [
   {
     id: "3_8",
     speaker: "Олег",
-    message: "***",
+    message: "...",
     img: [img3_8],
     nextScene: "3_9",
   },
@@ -942,7 +977,7 @@ export const scenes = [
   {
     id: "3_9_2",
     speaker: "Андрей",
-    message: "***",
+    message: "...",
     img: [img3_9_2],
     nextScene: "3_10",
   },
@@ -1132,9 +1167,10 @@ export const scenes = [
   {
     id: "3_13_6",
     speaker: "Олег",
-    message: "***",
+    message: "...",
     effects: ["lastScene"],
-    img: [img3_13_5],
+    img: [img3_13_6],
+    cutAllSounds: true,
     nextSceneFlag: {
       flag: "flowersVisit",
       true: "ab0",
@@ -1219,7 +1255,7 @@ export const scenes = [
   {
     id: "3_15_8",
     speaker: "Андрей",
-    message: "***",
+    message: "...",
     img: [img3_15_8],
     sound: soundGrab,
     nextScene: "3_15_9",
@@ -1227,7 +1263,7 @@ export const scenes = [
   {
     id: "3_15_9",
     speaker: "Андрей",
-    message: "***",
+    message: "...",
     img: [img3_15_9],
     sound: soundHit,
     nextScene: "3_15_9(1)",
@@ -1235,7 +1271,7 @@ export const scenes = [
   {
     id: "3_15_9(1)",
     speaker: "Олег",
-    message: "***",
+    message: "...",
     img: [img3_15_9_2],
     sound: soundHitAlt,
     nextScene: "3_15_10",
@@ -1243,7 +1279,7 @@ export const scenes = [
   {
     id: "3_15_10",
     speaker: "Олег",
-    message: "***",
+    message: "...",
     img: [img3_15_10],
     sound: soundFall,
     nextScene: "3_15_11",
@@ -1296,7 +1332,7 @@ export const scenes = [
   {
     id: "3_15_11(2)",
     speaker: "Олег",
-    message: "***",
+    message: "...",
     effects: ["lastScene"],
     img: [img3_15_11],
     nextSceneFlag: {
@@ -1315,7 +1351,8 @@ export const scenes = [
   {
     id: "ab0",
     speaker: "Олег",
-    message: "***",
+    message: "...",
+
     effects: ["firstScene"],
     img: [a1],
     nextSceneByStress: {
@@ -1441,6 +1478,11 @@ export const scenes = [
   {
     id: "a7",
     speaker: "Девушка",
+    cutAllSounds: true,
+    sound: restSound,
+    soundRepeat: true,
+    soundVolume: 0.3,
+
     message: "Как прошёл день?",
     img: [a7],
     nextScene: "a7(1)",
@@ -1602,7 +1644,7 @@ export const scenes = [
   {
     id: "a16",
     speaker: "Девушка",
-    message: "***",
+    message: "...",
     img: [a16],
     nextScene: "a16(1)",
   },
@@ -1661,7 +1703,7 @@ export const scenes = [
   {
     id: "a19_1",
     speaker: "Девувшка",
-    message: "***",
+    message: "...",
     img: [a19_1],
     nextScene: "a20",
   },
@@ -1696,6 +1738,10 @@ export const scenes = [
     id: "a21_1",
     speaker: "Олег",
     message: "Можно… проводить?",
+    cutAllSounds: true,
+    sound: goodEndSound,
+    soundRepeat: true,
+    soundVolume: 0.3,
     img: [a21_1],
     nextScene: "a21_1(1)",
     nonRevertable: true,
@@ -1744,7 +1790,7 @@ export const scenes = [
       "*Но уходить не хотелось. Словно ребенок он был готов скакать от счастья и чувства, что этот день он запомнит надолго*",
     img: [a24_1],
     effects: ["lastScene"],
-    nextScene: "endingA",
+    nextScene: "ending",
     nonRevertable: true,
   },
   {
@@ -1851,7 +1897,11 @@ export const scenes = [
   {
     id: "b7",
     speaker: "Девушка",
+    cutAllSounds: true,
     message: "Как прошёл день?",
+    sound: restSound,
+    soundRepeat: true,
+    soundVolume: 0.3,
     img: [b7],
     nextScene: "b7(1)",
   },
@@ -1912,20 +1962,24 @@ export const scenes = [
   {
     id: "b18_2",
     speaker: "Девушка",
-    message: "***",
+    message: "...",
     img: [b18_2],
     nextScene: "b19_2",
   },
   {
     id: "b19_2",
     speaker: "Олег",
-    message: "***",
+    message: "...",
     img: [b19_2],
     nextScene: "a20",
   },
   {
     id: "b21_2",
     speaker: "Олег",
+    sound: goodEndSound,
+    soundRepeat: true,
+    cutAllSounds: true,
+    soundVolume: 0.3,
     message: "Можно проводить?",
     nonRevertable: true,
     img: [b21_2],
@@ -1950,11 +2004,11 @@ export const scenes = [
   {
     id: "b24_2",
     speaker: "Олег",
-    message: "***",
+    message: "...",
     nonRevertable: true,
     img: [b24_2],
     effect: ["lastScene"],
-    nextScene: "endingB",
+    nextScene: "ending",
   },
   {
     id: "v18",
@@ -2042,22 +2096,23 @@ export const scenes = [
   {
     id: "v26",
     speaker: "Олег",
-    message: "***",
-    // img: [v26],
+    message: "...",
+    sound: soundGrab,
+    img: [v26],
     nextScene: "v27",
   },
   {
     id: "v27",
     speaker: "Девушка",
     message: "А ну отпусти!",
-    // img: [v26],
+    img: [v26],
     nextScene: "v27*",
   },
   {
     id: "v27*",
     speaker: "Девушка",
     message: "А ну отпусти!",
-    // img: [v27],
+    img: [v27],
     choices: [
       {
         label: "Я желаю нам только лучшего!",
@@ -2072,59 +2127,66 @@ export const scenes = [
   {
     id: "v28_1",
     speaker: "Олег",
-    message: "***",
+    message: "...",
     nonRevertable: true,
-    // img: [v28_1],
+    img: [v28_1],
     effects: ["lastScene"],
-    nextScene: "endingV1",
+    nextScene: "ending",
   },
   {
     id: "v28_2",
     speaker: "Олег",
+    cutAllSounds: true,
+    sound: badEnd,
+    soundVolume: 1,
     message: "*Я выше того, чтобы меня так кидали.*",
     nonRevertable: true,
-    // img: [v28_2],,
+    img: [v28_2],
     nextScene: "v29",
   },
   {
     id: "v29",
     speaker: "Олег",
-    message: "***",
-    // img: [v29],,
+    sound: slapSound,
+    soundRepeat: true,
+    message: "...",
+    img: [v29],
     nextScene: "v30",
   },
   {
     id: "v30",
     speaker: "Олег",
-    message: "***",
-    // img: [v30],,
+    message: "...",
+    img: [v30],
     nextScene: "v31",
+    sound: soundGrab,
   },
   {
     id: "v31",
     speaker: "Девушка",
     message: "Что ты творишь, псих?",
-    // img: [v31],,
+    img: [v31],
     nextScene: "v32",
   },
   {
     id: "v32",
     speaker: "Олег",
-    message: "***",
-    // img: [v32],,
+    message: "...",
+    img: [v32],
     nextScene: "v33",
+    sound: soundFall,
   },
   {
     id: "v33",
     speaker: "Девушка",
     message: "Отойди, я закричу!",
-    // img: [v33],,
+    img: [v33],
     nextScene: "v34_1",
   },
   {
     id: "v34_1",
     speaker: "***",
-    message: "***",
+    message: "...",
     sound: soundHeavyHit,
     img: [v34_1],
     nextScene: "v34_2",
@@ -2132,14 +2194,14 @@ export const scenes = [
   {
     id: "v34_2",
     speaker: "***",
-    message: "***",
+    message: "...",
     img: [v34_2],
     nextScene: "v34_3",
   },
   {
     id: "v34_3",
     speaker: "***",
-    message: "***",
+    message: "...",
     sound: soundHeavyHit,
     img: [v34_3],
     nextScene: "v34_4",
@@ -2147,7 +2209,7 @@ export const scenes = [
   {
     id: "v34_4",
     speaker: "***",
-    message: "***",
+    message: "...",
     img: [v34_4],
 
     nextScene: "v34_5",
@@ -2155,7 +2217,7 @@ export const scenes = [
   {
     id: "v34_5",
     speaker: "***",
-    message: "***",
+    message: "...",
     sound: soundHeavyHit,
     img: [v34_5],
     nextScene: "v34_6",
@@ -2163,24 +2225,49 @@ export const scenes = [
   {
     id: "v34_6",
     speaker: "***",
-    message: "***",
+    message: "...",
     img: [v34_6],
     nextScene: "v34_7",
   },
   {
     id: "v34_7",
     speaker: "***",
-    message: "***",
+    message: "...",
     img: [v34_7],
     nextScene: "v34_8",
   },
   {
     id: "v34_8",
     speaker: "***",
-    message: "***",
+    message: "...",
     img: [v34_8],
     sound: soundStab,
     effects: ["lastScene"],
-    nextScene: "endingV2",
+    nextScene: "ending",
+  },
+  {
+    id: "ending",
+    speaker: "***",
+    message: "...",
+    img: [black],
+    effect: ["lastScene", "firstScene"],
+    choices: [
+      {
+        label: "Сценарист - Сергей Авдеев",
+        url: "https://t.me/untitlediary",
+      },
+      {
+        label: "Художник - Герасимова Анна",
+        url: "https://t.me/gerabloss",
+      },
+      {
+        label: "Саунд-дизайн - green moon prod",
+        url: "https://t.me/greenmoonprod",
+      },
+      {
+        label: "Пройти заново",
+        url: "https://mglmn.ru/main",
+      },
+    ],
   },
 ];

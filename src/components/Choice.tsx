@@ -3,50 +3,51 @@ import type { FC } from "react";
 
 export interface ChoiceOption {
   label: string;
-  nextScene: string;
 
-  // 🔍 Условие видимости: возвращает true = показать вариант
-  // Получает доступ к любым данным (localStorage, состояние, и т.д.)
+  // 🔗 Внутренний переход (как было)
+  nextScene?: string;
+
+  // 🌐 Внешняя ссылка (новое)
+  url?: string;
+
+  // 🔍 Условие видимости (опционально)
   condition?: () => boolean;
 
-  // ⚡ Действие при выборе (опционально): выполняется ПЕРЕД переходом
+  // ⚡ Действие при выборе (опционально)
   onSelect?: () => void;
 }
 
 interface ChoiceProps {
   options: ChoiceOption[];
-  onSelect: (nextScene: string) => void;
+  onSelect: (nextScene: string) => void; // для внутренних переходов
 }
 
-export const Choice: FC<ChoiceProps> = ({
-  options,
-  onSelect: onGlobalSelect,
-}) => {
-  // 🔍 Фильтруем варианты по условию видимости
+export const Choice: FC<ChoiceProps> = ({ options, onSelect }) => {
+  const handleClick = (choice: ChoiceOption) => {
+    // ⚡ Выполняем дополнительное действие, если есть
+    choice.onSelect?.();
+
+    // 🌐 Если есть url — открываем в новой вкладке
+    if (choice.url) {
+      window.open(choice.url, "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    // 🔗 Если есть nextScene — переходим внутри приложения
+    if (choice.nextScene) {
+      onSelect(choice.nextScene);
+    }
+  };
+
+  // 🔍 Фильтруем по условию видимости
   const visibleOptions = options.filter((opt) => {
-    // Если условия нет — показываем всегда
     if (!opt.condition) return true;
     try {
       return opt.condition();
-    } catch (err) {
-      console.warn(`⚠️ Ошибка в условии для "${opt.label}":`, err);
-      return true; // Показываем при ошибке, чтобы не ломать игру
+    } catch {
+      return true;
     }
   });
-
-  // Если все варианты скрыты — показываем заглушку
-  if (visibleOptions.length === 0) {
-    return (
-      <div className="choice_container">
-        <div
-          className="choice_option"
-          style={{ opacity: 0.5, cursor: "default" }}
-        >
-          Все варианты исчерпаны
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="choice_container">
@@ -54,15 +55,24 @@ export const Choice: FC<ChoiceProps> = ({
         <div
           key={index}
           className="choice_option"
-          onClick={() => {
-            // ⚡ Выполняем действие выбора, если есть
-            choice.onSelect?.();
-            // 🔄 Переходим к следующей сцене
-            onGlobalSelect(choice.nextScene);
+          onClick={() => handleClick(choice)}
+          style={{
+            cursor: choice.url || choice.nextScene ? "pointer" : "default",
+            // 🎨 Визуально отличаем внешние ссылки (опционально)
+            ...(choice.url && {
+              position: "relative" as const,
+            }),
           }}
-          style={{ cursor: "pointer" }}
         >
           {choice.label}
+          {/* 🔗 Иконка внешней ссылки (опционально) */}
+          {choice.url && (
+            <span
+              style={{ marginLeft: "6px", opacity: 0.6, fontSize: "0.9em" }}
+            >
+              ↗
+            </span>
+          )}
         </div>
       ))}
     </div>

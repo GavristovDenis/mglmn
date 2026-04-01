@@ -46,7 +46,7 @@ export const Main = () => {
 
     // ✂️ cutAllSounds (исправлено: было clearAllSounds)
     if (currentScene.cutAllSounds) {
-      cutAllSounds(1000);
+      cutAllSounds();
     }
 
     // 🎵 Звук сцены
@@ -148,10 +148,7 @@ export const Main = () => {
 
   if (!isPreloaded) {
     return (
-      <Preloader
-        scenes={scenes} // ← передаём массив сцен, а не список путей
-        onComplete={() => setIsPreloaded(true)}
-      />
+      <Preloader scenes={scenes} onComplete={() => setIsPreloaded(true)} />
     );
   }
 
