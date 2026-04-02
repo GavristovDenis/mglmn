@@ -2267,6 +2267,7 @@ export const scenes = [
     img: [ending1],
     effects: ["firstScene"],
     nextScene: "endingLinks",
+    fullScreenClick: true,
   },
   {
     id: "ending2",
