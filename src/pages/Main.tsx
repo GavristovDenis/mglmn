@@ -196,9 +196,23 @@ export const Main = () => {
           }}
         />
       )}
-
-      {/* 📦 Контент — логичная вёрстка на flex */}
-      {showText && !isTransitioning && (
+      {/* 🖱️ Full-screen click: только для концовок */}
+      {showText &&
+        !isTransitioning &&
+        currentScene.fullScreenClick &&
+        currentScene.nextScene && (
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              zIndex: 50,
+              cursor: "pointer",
+            }}
+            onClick={() => handleChangeScene(currentScene.nextScene!)}
+          />
+        )}
+      {/* 📦 Контент — только если НЕ fullScreenClick */}
+      {showText && !isTransitioning && !currentScene.fullScreenClick && (
         <div
           style={{
             position: "relative",
@@ -207,66 +221,58 @@ export const Main = () => {
             height: "100%",
             display: "flex",
             flexDirection: "column",
-            // ✅ Центрируем по горизонтали, контент прижимаем к низу
             alignItems: "center",
             justifyContent: "flex-end",
-            padding: "0 16px 24px", // ✅ Отступы по бокам и снизу
+            padding: "0 16px 24px",
             boxSizing: "border-box",
-            gap: "16px", // ✅ Расстояние между выбором и текстом
-            paddingBottom: "max(24px, env(safe-area-inset-bottom))", // ✅ Учёт чёлки
+            gap: "16px",
+            paddingBottom: "max(24px, env(safe-area-inset-bottom))",
           }}
         >
-          {/* 🔀 Выбор — показываем ПЕРВЫМ (визуально сверху) */}
+          {/* 🔀 Выбор */}
           {hasChoices && (
             <Choice
               options={currentScene.choices as ChoiceOption[]}
               onSelect={handleChoiceSelect}
-              // ✅ Переопределяем margin-bottom ТОЛЬКО для финальной сцены
               containerStyle={
                 currentScene.id === "endingLinks"
-                  ? { marginBottom: "10%" } // ← ваш специальный стиль
-                  : undefined // ← для остальных — базовые стили из CSS
+                  ? { marginBottom: "5%" }
+                  : undefined
               }
             />
           )}
 
-          {hasChoices ? null : (
+          {/* 📝 Текст */}
+          {!hasChoices && (
             <TextBlock
               speaker={currentScene.speaker}
               message={currentScene.message}
-              handleChangeScene={
-                hasChoices
-                  ? undefined
-                  : () => {
-                      let targetId = currentScene.nextScene;
+              handleChangeScene={() => {
+                let targetId: string | undefined = currentScene.nextScene;
 
-                      // 🔀 1. Проверка по флагу (как было)
-                      if (currentScene.nextSceneFlag) {
-                        const flagValue =
-                          localStorage.getItem(
-                            currentScene.nextSceneFlag.flag,
-                          ) === "true";
-                        targetId = flagValue
-                          ? currentScene.nextSceneFlag.true
-                          : currentScene.nextSceneFlag.false;
-                      }
+                if (currentScene.nextSceneFlag) {
+                  const flagValue =
+                    localStorage.getItem(currentScene.nextSceneFlag.flag) ===
+                    "true";
+                  targetId = flagValue
+                    ? currentScene.nextSceneFlag.true
+                    : currentScene.nextSceneFlag.false;
+                }
 
-                      // 🔢 2. Проверка по стрессу (новое)
-                      if (currentScene.nextSceneByStress) {
-                        const stress = parseInt(
-                          localStorage.getItem("stress") || "0",
-                        );
-                        const { threshold, above, below } =
-                          currentScene.nextSceneByStress;
-                        targetId = stress >= threshold ? above : below;
-                      }
+                if (currentScene.nextSceneByStress) {
+                  const stress = parseInt(
+                    localStorage.getItem("stress") || "0",
+                  );
+                  const { threshold, above, below } =
+                    currentScene.nextSceneByStress;
+                  targetId = stress >= threshold ? above : below;
+                }
 
-                      if (targetId) handleChangeScene(targetId);
-                    }
-              }
+                if (targetId) handleChangeScene(targetId);
+              }}
               handleRevert={canRevert ? handleRevert : undefined}
               canRevert={canRevert}
-              interactive={!hasChoices}
+              interactive={true}
             />
           )}
         </div>

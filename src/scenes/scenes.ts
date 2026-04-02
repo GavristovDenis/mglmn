@@ -151,6 +151,10 @@ import v34_6 from "../assets/в34_6.png";
 import v34_7 from "../assets/в34_7.png";
 import v34_8 from "../assets/в34_8.png";
 import black from "../assets/black.jpg";
+import ending1 from "../assets/ending1.jpg";
+import ending2 from "../assets/ending2.jpg";
+import ending3 from "../assets/ending3.jpg";
+import ending4 from "../assets/ending4.jpg";
 // import img_3_13_6 from "../assets/3_13_6.png";
 // 🔊 Импорт звуков (если нужны)
 import soundPolice from "../assets/sounds/police.mp3";
@@ -160,14 +164,13 @@ import soundCigarette from "../assets/sounds/cigarette.mp3";
 import soundPhone from "../assets/sounds/phone.mp3";
 import smsSound from "../assets/sounds/sms.mp3";
 import soundSendMessage from "../assets/sounds/sendMessage.mp3";
-import soundCut from "../assets/sounds/cut.mp3";
+import soundCut from "../assets/sounds/ПОРЕЗАЛСЯ ПРИ БРИТЬЕ.wav";
 import soundGlassBreak from "../assets/sounds/mirror.mp3";
 import soundShopEnter from "../assets/sounds/shopEnter.mp3";
 import soundGrab from "../assets/sounds/Grab.mp3";
 import soundHit from "../assets/sounds/hit.mp3";
-import soundHitAlt from "../assets/sounds/hitAlt.mp3";
+import soundHitAlt from "../assets/sounds/hitAlt.wav";
 import soundFall from "../assets/sounds/fall.mp3";
-import soundStab from "../assets/sounds/stab.mp3";
 import soundHeavyHit from "../assets/sounds/heavyHit.mp3";
 import soundPaper from "../assets/sounds/paper.mp3";
 import startSound from "../assets/sounds/start.mp3";
@@ -177,6 +180,11 @@ import restSound from "../assets/sounds/rest.mp3";
 import goodEndSound from "../assets/sounds/good end.mp3";
 import slapSound from "../assets/sounds/slap.mp3";
 import badEnd from "../assets/sounds/bad end.mp3";
+import takeComb from "../assets/sounds/ВЗЯЛ РАСЧЁСКУ.wav";
+import scare from "../assets/sounds/УВИДЕЛ ЗУБ.wav";
+import soundKiss from "../assets/sounds/ПОЦЕЛУЙ В КОНЦЕ.wav";
+import lightMirror from "../assets/sounds/ТРЕСК ЗЕРКАЛА ПРИ НОРМ ВЫБОРЕ.wav";
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const isVisited = (key: any) => localStorage.getItem(key) === "true";
 export const scenes = [
@@ -220,6 +228,8 @@ export const scenes = [
   {
     id: "1_4",
     speaker: "***",
+    cutAllSounds: true,
+    sound: scare,
     message: "*Это был не его зуб*",
     img: [img1_4],
     nextScene: "1_5",
@@ -452,7 +462,7 @@ export const scenes = [
     id: "2_4_4",
     speaker: "Олег",
     message:
-      "Единственная причина, по которой я ещё не впал в тотальную депрессию - это фото. Не помню, когда в последний раз влюблялся, Наверное ещё в школе. Жаль она даже внимание на меня не обратит. но и любоваться собой запретить не сможет, во всём на искать плюсы.",
+      "Единственная причина, по которой я ещё не впал в тотальную депрессию - это фото. Не помню, когда в последний раз влюблялся. Наверное, ещё в школе. Жаль, она даже внимание на меня не обратит. но и любоваться собой запретить не сможет, во всём надо искать плюсы.",
     img: [img2_4_4],
     nonRevertable: true,
     nextScene: "2_4_4(1)",
@@ -470,7 +480,7 @@ export const scenes = [
     speaker: "Олег",
     message: "Это… да ну! Не может быть, черт…",
     sound: soundPhone,
-    soundVollume: 0.5,
+    soundVolume: 0.5,
     nonRevertable: true,
     img: [img2_4_5],
     nextScene: "2_4_5*",
@@ -502,7 +512,7 @@ export const scenes = [
     id: "2_4_6",
     speaker: "SMS",
     message:
-      "Привет! Ты писал про свидание. Что то ты пропал, это всё ещё актуально? Если да — напиши время и место. Только давай без исчезновений.",
+      "Привет! Ты писал про свидание. Что-то ты пропал, это всё ещё актуально? Если да — напиши время и место. Только давай без исчезновений.",
     nonRevertable: true,
     sound: smsSound,
     img: [img2_4_6],
@@ -512,7 +522,7 @@ export const scenes = [
     id: "2_4_7",
     speaker: "Девушка",
     message:
-      "Привет! Ты писал про свидание. Что то ты пропал, это всё ещё актуально? Если да — напиши время и место. Только давай без исчезновений.",
+      "Привет! Ты писал про свидание. Что-то ты пропал, это всё ещё актуально? Если да — напиши время и место. Только давай без исчезновений.",
     nonRevertable: true,
     img: [img2_4_7],
     nextScene: "2_4_8(1)",
@@ -600,6 +610,7 @@ export const scenes = [
     id: "2_5_4",
     speaker: "Олег",
     message: "Подумаешь, царапина, надеюсь, она не заметит…",
+    sound: lightMirror,
     img: [img2_5_4],
     nextScene: "2_5_6",
   },
@@ -607,6 +618,7 @@ export const scenes = [
     id: "2_5_6",
     speaker: "Олег",
     message: "...",
+    sound: takeComb,
     img: [img2_5_5],
     nextScene: "2_5_7",
     effects: ["lastScene"],
@@ -1355,11 +1367,11 @@ export const scenes = [
     message: "...",
     sound: citySound,
     soundRepeat: true,
-    soundVollume: 0.3,
+    soundVolume: 0.3,
     effects: ["firstScene"],
     img: [a1],
     nextSceneByStress: {
-      threshold: 4,
+      threshold: 3,
       above: "b1",
       below: "a1",
     },
@@ -1759,6 +1771,7 @@ export const scenes = [
   {
     id: "a22_1",
     speaker: "***",
+    sound: soundKiss,
     message:
       "Теплее этого поцелуя, казалось, он ничто не испытывал. Такой простой и невинный, практически ничего не значащий. Только немое *спасибо*.",
     img: [a22_1],
@@ -1793,7 +1806,7 @@ export const scenes = [
       "*Но уходить не хотелось. Словно ребенок он был готов скакать от счастья и чувства, что этот день он запомнит надолго*",
     img: [a24_1],
     effects: ["lastScene"],
-    nextScene: "ending",
+    nextScene: "ending1",
     nonRevertable: true,
   },
   {
@@ -1957,7 +1970,7 @@ export const scenes = [
     message: "Ну да, ну да...",
     img: [b17_2],
     nextSceneByStress: {
-      threshold: 6,
+      threshold: 5,
       above: "v18",
       below: "b18_2",
     },
@@ -2011,7 +2024,7 @@ export const scenes = [
     nonRevertable: true,
     img: [b24_2],
     effects: ["lastScene"],
-    nextScene: "ending",
+    nextScene: "ending2",
   },
   {
     id: "v18",
@@ -2134,7 +2147,7 @@ export const scenes = [
     nonRevertable: true,
     img: [v28_1],
     effects: ["lastScene"],
-    nextScene: "ending",
+    nextScene: "ending3",
   },
   {
     id: "v28_2",
@@ -2243,10 +2256,46 @@ export const scenes = [
     speaker: "***",
     message: "...",
     img: [v34_8],
-    sound: soundStab,
+    sound: soundHit,
     effects: ["lastScene"],
-    nextScene: "ending",
+    nextScene: "ending4",
   },
+  {
+    id: "ending1",
+    speaker: "***",
+    message: "...",
+    img: [ending1],
+    effects: ["firstScene"],
+    nextScene: "endingLinks",
+  },
+  {
+    id: "ending2",
+    speaker: "***",
+    message: "...",
+    img: [ending2],
+    effects: ["firstScene"],
+    nextScene: "endingLinks",
+    fullScreenClick: true,
+  },
+  {
+    id: "ending3",
+    speaker: "***",
+    message: "...",
+    img: [ending3],
+    effects: ["firstScene"],
+    nextScene: "endingLinks",
+    fullScreenClick: true,
+  },
+  {
+    id: "ending4",
+    speaker: "***",
+    message: "...",
+    img: [ending4],
+    effects: ["firstScene"],
+    nextScene: "endingLinks",
+    fullScreenClick: true,
+  },
+
   {
     id: "ending",
     speaker: "***",
