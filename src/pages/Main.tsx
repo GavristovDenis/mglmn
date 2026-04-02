@@ -236,7 +236,7 @@ export const Main = () => {
               onSelect={handleChoiceSelect}
               containerStyle={
                 currentScene.id === "endingLinks"
-                  ? { marginBottom: "5%" }
+                  ? { marginBottom: "7%" }
                   : undefined
               }
             />
