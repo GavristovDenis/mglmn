@@ -221,6 +221,12 @@ export const Main = () => {
             <Choice
               options={currentScene.choices as ChoiceOption[]}
               onSelect={handleChoiceSelect}
+              // ✅ Переопределяем margin-bottom ТОЛЬКО для финальной сцены
+              containerStyle={
+                currentScene.id === "endingLinks"
+                  ? { marginBottom: "10%" } // ← ваш специальный стиль
+                  : undefined // ← для остальных — базовые стили из CSS
+              }
             />
           )}
 

@@ -221,13 +221,13 @@ export const scenes = [
     id: "1_4",
     speaker: "***",
     message: "*Это был не его зуб*",
-    cutAllSounds: true,
     img: [img1_4],
     nextScene: "1_5",
   },
   {
     id: "1_5",
     speaker: "***",
+    cutAllSounds: true,
     message:
       "*И к горлу подступил ком страха и тошноты. Он не узнавал ее лица*",
     img: [img1_5],
@@ -284,6 +284,9 @@ export const scenes = [
     speaker: "Олег",
     message: "...",
     img: [img2_1],
+    sound: citySound,
+    soundRepeat: true,
+    soundVolume: 0.3,
     nextScene: "2_1",
     effects: ["firstScene"],
     nonRevertable: true,
@@ -293,9 +296,6 @@ export const scenes = [
   {
     id: "2_1",
     speaker: "Олег",
-    sound: citySound,
-    soundRepeat: true,
-    soundVolume: 0.3,
     message:
       "Доброе утро, очередной ужасный день. Не рад тебя видеть. Впрочем, как и ты меня. И какой же треш мне снится последнее время, лучше б вовсе не спал. Всю неделю просыпаюсь ещё более уставшим, чем засыпал. Хотя бы на работу сегодня идти не надо",
     img: [img2_1],
@@ -416,7 +416,7 @@ export const scenes = [
         onSelect: () => localStorage.setItem("checkFriendAdress", "true"),
       },
       {
-        label: "Рисунок Первой",
+        label: "Жуткий рисунок",
         nextScene: "2_4_3",
         onSelect: () => {
           const current = localStorage.getItem("stress");
@@ -470,6 +470,7 @@ export const scenes = [
     speaker: "Олег",
     message: "Это… да ну! Не может быть, черт…",
     sound: soundPhone,
+    soundVollume: 0.5,
     nonRevertable: true,
     img: [img2_4_5],
     nextScene: "2_4_5*",
@@ -2150,7 +2151,6 @@ export const scenes = [
     id: "v29",
     speaker: "Олег",
     sound: slapSound,
-    soundRepeat: true,
     message: "...",
     img: [v29],
     nextScene: "v30",
@@ -2250,10 +2250,36 @@ export const scenes = [
   {
     id: "ending",
     speaker: "***",
+    message:
+      "Благодарим за то, что погрузился в эту противоречивую историю. новелла посвящена теме мегаломании, тому, насколько разрушительной бывает твоя интерпретация окружающих событий на фоне эготравм",
+    img: [black],
+    nonRevertable: true,
+    effects: ["firstScene"],
+    nextScene: "ending(1)",
+  },
+  {
+    id: "ending(1)",
+    speaker: "***",
+    message: `Новелла сделана группой "без обид" в поддержку альбома Мегаломания, который раскрывает эту тему в личной истории солиста группы`,
+    img: [black],
+    nonRevertable: true,
+    nextScene: "endingLinks",
+  },
+  {
+    id: "endingLinks",
+    speaker: "***",
     message: "...",
     img: [black],
-    effects: ["lastScene", "firstScene"],
+    effects: ["lastScene"],
     choices: [
+      {
+        label: "Слушать альбом",
+        url: "https://band.link/bo_mglmn",
+      },
+      {
+        label: "Разработка - Ден Иволга",
+        url: "https://t.me/OrioleDan",
+      },
       {
         label: "Сценарист - Сергей Авдеев",
         url: "https://t.me/untitlediary",
