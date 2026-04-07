@@ -1364,6 +1364,7 @@ export const scenes = [
     id: "ab0",
     speaker: "Олег",
     message: "...",
+    cutAllSounds:true,
     sound: citySound,
     soundRepeat: true,
     soundVolume: 0.3,

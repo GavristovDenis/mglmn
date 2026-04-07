@@ -110,7 +110,7 @@ export const Main = () => {
             setIsTransitioning(false);
             console.error(`Сцена "${sceneId}" не найдена!`);
           }
-        }, 1500);
+        }, 2500);
       } else {
         // Обычный переход
         const currentId = currentSceneRef.current?.id;
